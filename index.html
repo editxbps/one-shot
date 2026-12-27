@@ -217,6 +217,9 @@ h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
 .spark i{flex:1;height:var(--h);background:#111;border-radius:6px 6px 0 0;transform-origin:bottom;transform:scaleY(0);transition:transform 1s var(--spring);transition-delay:calc(var(--k)*70ms + .1s)}
 .spark i:last-child{background:var(--acc)}
 .go .spark i{transform:none}
+.stl{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}.stl span{font-size:13px;background:#F1F1EE;border-radius:999px;padding:6px 11px}
+.flow{display:flex;flex-direction:column;gap:6px;margin-top:auto}.flow span{font-size:13.5px;background:#F1F1EE;border-radius:10px;padding:7px 12px;color:#555}.flow .me{background:var(--acc);color:#1b1b1b;font-weight:600}
+.hb.qc .r i{background:#1F8A4C}.hb.qc .r b{color:#1F8A4C}
 /* TEAMS */
 .teams{display:grid;grid-template-columns:340px 1fr;gap:24px;margin-top:clamp(20px,3.5vh,44px)}
 .tlist{position:relative;display:flex;flex-direction:column;gap:10px;align-self:start}
@@ -228,7 +231,7 @@ h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
 .tlist .bgs{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;pointer-events:none}
 .tlist .bgs i{flex:1;border-radius:16px;background:var(--bg2)}
 .tlist .ind{border-radius:16px;box-shadow:0 10px 26px rgba(0,0,0,.18);z-index:0}
-.tpanel{position:relative;background:#EFEFEC;border-radius:24px;min-height:clamp(320px,44vh,420px);overflow:hidden}
+.tpanel{position:relative;background:#EFEFEC;border-radius:24px;min-height:clamp(290px,40vh,420px);overflow:hidden}
 .tp{position:absolute;inset:0;padding:40px 44px;display:grid;grid-template-columns:1fr 210px;gap:40px;align-items:center;opacity:0;transform:translateY(10px);transition:opacity .45s var(--out),transform .6s var(--out);pointer-events:none}
 .tp.on{opacity:1;transform:none;pointer-events:auto;transition-delay:.08s}
 .tp h3{font-size:32px;letter-spacing:-1px;font-weight:600;line-height:1.1}
@@ -236,7 +239,7 @@ h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
 .tp ul{list-style:none;margin-top:24px;display:flex;flex-direction:column;gap:14px}
 .tp li{display:flex;gap:12px;font-size:17px;color:#333;line-height:1.45}
 .tp li:before{content:"✓";font-weight:700;color:#111}
-.tp .tad{aspect-ratio:9/16;max-height:calc(clamp(320px,44vh,420px) - 70px);margin:0 auto;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.16);transform:rotate(4deg) scale(.96);transition:transform .8s var(--spring)}
+.tp .tad{aspect-ratio:9/16;max-height:calc(clamp(290px,40vh,420px) - 60px);margin:0 auto;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.16);transform:rotate(4deg) scale(.96);transition:transform .8s var(--spring)}
 .tp.on .tad{transform:rotate(2deg)}
 .tp .tad:hover{transform:rotate(0) scale(1.03)}
 .tp .tad img{width:100%;height:100%;object-fit:cover}
@@ -374,6 +377,19 @@ body.dark .cur span{background:var(--acc);color:#111}
  .stairs{height:90px;margin-top:40px}
 }
 
+
+/* ===== pixel art + numbered headings ===== */
+.pxcard{position:relative;width:min(56vh,440px);aspect-ratio:1;justify-self:center;background:#fff;border:1px solid #E6E6E3;border-radius:6px;box-shadow:0 30px 70px rgba(0,0,0,.08)}
+.pxcard canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.pxcard .cap2{position:absolute;left:0;right:0;bottom:-30px;display:flex;justify-content:space-between;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--ink3);font-weight:600}
+.pxtile{position:absolute;left:18px;top:18px;width:112px;height:112px;z-index:6;background:rgba(255,255,255,.92);border-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.pxtile canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
+.nh{display:flex;align-items:baseline;gap:14px;border-top:1px solid var(--line);padding-top:14px;margin-bottom:clamp(14px,2.4vh,26px);font-size:14px;font-weight:600;letter-spacing:.2px;color:var(--ink3)}
+.nh b{font-family:var(--px);font-weight:400;color:var(--acc);font-size:13px;letter-spacing:1px}
+.nh span{color:var(--ink)}
+.nh i{margin-left:auto;font-style:normal;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.edge{display:flex;justify-content:space-between;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink3);font-weight:600;padding-top:18px;margin-top:18px;border-top:1px solid var(--line)}
+@media (max-width:767px){.pxtile{width:84px;height:84px}.pxcard{width:170px;justify-self:start}.pxcard .cap2{display:none}.calm .made{display:none}.edge span:nth-child(2){display:none}.nh i{display:none}}
 /* RESPONSIVE */
 @media (max-width:1100px){
  .steps{grid-template-columns:repeat(2,1fr)}
@@ -479,16 +495,16 @@ body.dark .cur span{background:var(--acc);color:#111}
 <!-- HERO -->
 <header class="hero" id="top">
   <div class="pxdots"></div>
-  <div class="fc blur hide-sm" data-p="0.5" style="left:17%;top:max(152px,14%)"><div class="fl" style="--fd:-0.0s"><div class="card" style="--ci:0;--rot:0deg"><img src="img/h/a37.webp" alt="" width="96" height="171"></div></div></div>
-  <div class="fc blur hide-sm" data-p="0.4" style="left:68.7%;top:max(152px,16.7%)"><div class="fl" style="--fd:-1.2s"><div class="card" style="--ci:2;--rot:0deg"><img src="img/h/a45.webp" alt="" width="96" height="171"></div></div></div>
-  <div class="fc k1" data-p="1.2" style="left:6.2%;top:max(152px,18.9%)"><div class="fl" style="--fd:-1.8s"><div class="card" style="--ci:3;--rot:-2deg"><img src="img/h/a0.webp" alt="AI UGC ad for a Hyundai claim" width="312" height="555" fetchpriority="high"></div></div></div>
-  <div class="fc k2" data-p="1.1" style="left:81.2%;top:max(152px,15.6%)"><div class="fl" style="--fd:-2.4s"><div class="card" style="--ci:4;--rot:5deg"><img src="img/h/a12.webp" alt="HQ presenter reel for an Affirm claim" width="312" height="555" fetchpriority="high"></div></div></div>
-  <div class="fc blur hide-sm" data-p="0.3" style="left:-2.8%;top:57.8%"><div class="fl" style="--fd:-3.0s"><div class="card" style="--ci:5;--rot:0deg"><img src="img/h/a14.webp" alt="" width="96" height="171"></div></div></div>
-  <div class="fc k3" data-p="1.3" style="left:14.2%;top:65%"><div class="fl" style="--fd:-3.6s"><div class="card" style="--ci:6;--rot:3deg"><img src="img/h/a7.webp" alt="AI skit ad for a Hyundai claim" width="312" height="555" fetchpriority="high"></div></div></div>
-  <div class="fc blur hide-sm" data-p="0.5" style="left:62.8%;top:57.8%"><div class="fl" style="--fd:-4.2s"><div class="card" style="--ci:7;--rot:0deg"><img src="img/h/a20.webp" alt="" width="96" height="171"></div></div></div>
-  <div class="fc k4" data-p="1" style="left:44.6%;top:81%"><div class="fl" style="--fd:-4.8s"><div class="card" style="--ci:8;--rot:0deg"><img src="img/h/a43.webp" alt="AI UGC ad for a Toyota claim" width="312" height="555" fetchpriority="high"></div></div></div>
-  <div class="fc k5" data-p="1.2" style="left:72.6%;top:65%"><div class="fl" style="--fd:-5.4s"><div class="card" style="--ci:9;--rot:-2deg"><img src="img/h/a3.webp" alt="HQ reel ad for an Affirm claim" width="312" height="555" fetchpriority="high"></div></div></div>
-  <div class="fc blur hide-md" data-p="0.4" style="left:91%;top:52.2%"><div class="fl" style="--fd:-6.0s"><div class="card" style="--ci:10;--rot:0deg"><img src="img/h/a10.webp" alt="" width="96" height="171"></div></div></div>
+  <div class="fc blur hide-sm" data-p="0.5" style="left:17%;top:max(152px,14%)"><div class="fl" style="--fd:-0.0s"><div class="card" style="--ci:0;--rot:0deg"><img src="img/h/d02.webp" alt="" width="96" height="171"></div></div></div>
+  <div class="fc blur hide-sm" data-p="0.4" style="left:68.7%;top:max(152px,16.7%)"><div class="fl" style="--fd:-1.2s"><div class="card" style="--ci:2;--rot:0deg"><img src="img/h/d09.webp" alt="" width="96" height="171"></div></div></div>
+  <div class="fc k1" data-p="1.2" style="left:6.2%;top:max(152px,18.9%)"><div class="fl" style="--fd:-1.8s"><div class="card" style="--ci:3;--rot:-2deg"><img src="img/h/d01.webp" alt="Demo UGC ad for a serum" width="312" height="555" fetchpriority="high"></div></div></div>
+  <div class="fc k2" data-p="1.1" style="left:81.2%;top:max(152px,15.6%)"><div class="fl" style="--fd:-2.4s"><div class="card" style="--ci:4;--rot:5deg"><img src="img/h/d06.webp" alt="Demo sneaker ad" width="312" height="555" fetchpriority="high"></div></div></div>
+  <div class="fc blur hide-sm" data-p="0.3" style="left:-2.8%;top:57.8%"><div class="fl" style="--fd:-3.0s"><div class="card" style="--ci:5;--rot:0deg"><img src="img/h/d10.webp" alt="" width="96" height="171"></div></div></div>
+  <div class="fc k3" data-p="1.3" style="left:14.2%;top:65%"><div class="fl" style="--fd:-3.6s"><div class="card" style="--ci:6;--rot:3deg"><img src="img/h/d04.webp" alt="Demo UGC ad for a budgeting app" width="312" height="555" fetchpriority="high"></div></div></div>
+  <div class="fc blur hide-sm" data-p="0.5" style="left:62.8%;top:57.8%"><div class="fl" style="--fd:-4.2s"><div class="card" style="--ci:7;--rot:0deg"><img src="img/h/d12.webp" alt="" width="96" height="171"></div></div></div>
+  <div class="fc k4" data-p="1" style="left:44.6%;top:81%"><div class="fl" style="--fd:-4.8s"><div class="card" style="--ci:8;--rot:0deg"><img src="img/h/d07.webp" alt="Demo UGC ad for a drink" width="312" height="555" fetchpriority="high"></div></div></div>
+  <div class="fc k5" data-p="1.2" style="left:72.6%;top:65%"><div class="fl" style="--fd:-5.4s"><div class="card" style="--ci:9;--rot:-2deg"><img src="img/h/d05.webp" alt="Demo pet food ad" width="312" height="555" fetchpriority="high"></div></div></div>
+  <div class="fc blur hide-md" data-p="0.4" style="left:91%;top:52.2%"><div class="fl" style="--fd:-6.0s"><div class="card" style="--ci:10;--rot:0deg"><img src="img/h/d11.webp" alt="" width="96" height="171"></div></div></div>
   <div class="center">
     <h1><span class="w" style="--i:0">Winning</span> <span class="w" style="--i:1">ads</span> <span class="w" style="--i:2">in</span> <span class="w pxw" style="--i:3">one shot<span class="sq"></span></span></h1>
     <p class="sub">One Shot is an AI ad studio. Send one brief, approve the script, and get finished, checked video ads.</p>
@@ -501,13 +517,14 @@ body.dark .cur span{background:var(--acc);color:#111}
 <section class="scr" id="statement">
   <div class="wrap calm">
     <div>
-      <h2 data-r>Ads used to take a studio and a week. Now they take one message.</h2>
+      <div class="nh"><b>01</b><span>What it is</span><i>AI ad studio</i></div>
+<h2 data-r>Ads used to take a studio and a week. Now they take one message.</h2>
       <div class="rows" id="rows">
         <button class="rw on" data-k="0"><b>Send one brief</b><span><i>A brand or a landing page. It reads the live page first: no fact, no script.</i></span></button>
         <button class="rw" data-k="1"><b>Approve the script</b><span><i>Your only step. The words lock after your OK.</i></span></button>
         <button class="rw" data-k="2"><b>Get finished, checked ads</b><span><i>Voice, AI presenter, edit and 5 quality checks, ready for Meta.</i></span></button>
       </div>
-      <p class="proof"><b>$62 &rarr; $13 per video</b> in one month, across 560+ ads and 43 winners.</p>
+      <p class="proof"><b>34+ ad styles</b>, one approval, and five quality checks on every ad.</p>
       <div class="made"><span>Built on</span>
         <img src="img/logos/claude.svg" alt="Claude" loading="lazy">
         <img src="img/logos/elevenlabs.svg" alt="ElevenLabs" loading="lazy">
@@ -515,11 +532,7 @@ body.dark .cur span{background:var(--acc);color:#111}
         <span class="hf"><img src="img/logos/higgsfield-glyph.svg" alt="" style="filter:none;opacity:1" loading="lazy">Higgsfield</span>
         <img src="img/logos/meta.svg" alt="Meta" loading="lazy"></div>
     </div>
-    <div class="cv" id="cv" data-w>
-      <div class="sm on" data-cursor="View"><img class="bg soft" src="img/a45.webp" alt="" loading="lazy" fetchpriority="low"><div class="ov"><span class="lbl">Brief</span><div class="bub me">Make 4 UGC ads for this claim page</div><div class="bub">On it. Reading the live page first.</div></div></div>
-      <div class="sm" data-cursor="View"><img class="bg soft" src="img/a8.webp" alt="" loading="lazy" fetchpriority="low"><div class="ov"><span class="lbl">Script</span><div style="font-size:16px;line-height:1.45">&ldquo;Wait, you have a pay-later plan? You can claim up to $2,500.&rdquo;</div><div class="row" style="margin-top:12px"><span style="opacity:.7">Locks after your OK</span><span class="okb2">Approve</span></div></div></div>
-      <div class="sm" data-cursor="Play"><img class="bg" src="img/a0.webp" alt="" loading="lazy" fetchpriority="low"><div class="shade"></div><div class="ov"><span class="lbl">Ready</span><div class="row"><span class="ck"><b>&#10003;</b> 5 checks passed</span><span class="okb2">Launch</span></div></div></div>
-    </div>
+    <div class="pxcard" data-w><canvas id="pxs" width="480" height="480" aria-label="Pixel illustration: brief, script, finished ad" role="img"></canvas><div class="cap2"><span>Fig. 01</span><span id="pxcap">Brief</span></div></div>
   </div>
 </section>
 
@@ -528,15 +541,16 @@ body.dark .cur span{background:var(--acc);color:#111}
   <div class="wrap">
     <div class="story" id="story">
       <div class="st-left">
-        <h2 data-r>A whole ad team, <span class="serif">one message away</span></h2>
-        <ol class="st-list" id="stlist"><span class="st-bar" id="stbar"></span><li class="on" data-s="0"><span class="no">01</span><div><h3>Brief</h3><p><span>Send a brand or a landing page. It reads the live page first: no fact, no script.</span></p><img fetchpriority="low" class="mimg" src="img/a45.webp" alt="" loading="lazy" width="432" height="768"></div></li><li data-s="1"><span class="no">02</span><div><h3>Script <span class="gate">your only approval</span></h3><p><span>Written from your winning ads and real customer complaints. You OK it once and the words lock.</span></p><img fetchpriority="low" class="mimg" src="img/a8.webp" alt="" loading="lazy" width="432" height="768"></div></li><li data-s="2"><span class="no">03</span><div><h3>Film</h3><p><span>Natural voice, a locked AI presenter and an edit that copies a proven reference style.</span></p><img fetchpriority="low" class="mimg" src="img/a0.webp" alt="" loading="lazy" width="432" height="768"></div></li><li data-s="3"><span class="no">04</span><div><h3>QC</h3><p><span>Five checks: lip sync, layout, facts, sound and full-res frames. Anything that fails is redone.</span></p><img fetchpriority="low" class="mimg" src="img/a7.webp" alt="" loading="lazy" width="432" height="768"></div></li><li data-s="4"><span class="no">05</span><div><h3>Launch</h3><p><span>Ready for Meta with the right link and copy. It goes live only on your exact go.</span></p><img fetchpriority="low" class="mimg" src="img/a12.webp" alt="" loading="lazy" width="432" height="768"></div></li><li data-s="5"><span class="no">06</span><div><h3>Learn</h3><p><span>It watches sales every day. Winners become rules, so every batch starts smarter.</span></p><img fetchpriority="low" class="mimg" src="img/a3.webp" alt="" loading="lazy" width="432" height="768"></div></li></ol>
+        <div class="nh"><b>02</b><span>How it works</span><i>6 steps, 1 approval</i></div>
+<h2 data-r>A whole ad team, <span class="serif">one message away</span></h2>
+        <ol class="st-list" id="stlist"><span class="st-bar" id="stbar"></span><li class="on" data-s="0"><span class="no">01</span><div><h3>Brief</h3><p><span>Send a brand or a landing page. It reads the live page first: no fact, no script.</span></p><img fetchpriority="low" class="mimg" src="img/d09.webp" alt="" loading="lazy" width="432" height="768"></div></li><li data-s="1"><span class="no">02</span><div><h3>Script <span class="gate">your only approval</span></h3><p><span>Written from your best-performing ads and real customer reviews. You OK it once and the words lock.</span></p><img fetchpriority="low" class="mimg" src="img/d02.webp" alt="" loading="lazy" width="432" height="768"></div></li><li data-s="2"><span class="no">03</span><div><h3>Film</h3><p><span>Natural voice, a locked AI presenter and an edit that copies a proven reference style.</span></p><img fetchpriority="low" class="mimg" src="img/d01.webp" alt="" loading="lazy" width="432" height="768"></div></li><li data-s="3"><span class="no">04</span><div><h3>QC</h3><p><span>Five checks: lip sync, layout, facts, sound and full-res frames. Anything that fails is redone.</span></p><img fetchpriority="low" class="mimg" src="img/d04.webp" alt="" loading="lazy" width="432" height="768"></div></li><li data-s="4"><span class="no">05</span><div><h3>Launch</h3><p><span>Ready for Meta with the right link and copy. It goes live only on your exact go.</span></p><img fetchpriority="low" class="mimg" src="img/d06.webp" alt="" loading="lazy" width="432" height="768"></div></li><li data-s="5"><span class="no">06</span><div><h3>Learn</h3><p><span>It watches sales every day. Winners become rules, so every batch starts smarter.</span></p><img fetchpriority="low" class="mimg" src="img/d05.webp" alt="" loading="lazy" width="432" height="768"></div></li></ol>
       </div>
-      <div class="st-right"><div class="st-media" id="stmedia"><div class="sm on" data-cursor="View"><img fetchpriority="low" class="bg soft" src="img/a45.webp" alt="" loading="lazy"><div class="ov"><span class="lbl">01 &middot; Brief</span><div class="bub me">Make 4 UGC ads for this claim page</div><div class="bub">On it. Reading the live page first.</div><div class="bub">Payout up to $2,500, closes Jan 31. Writing scripts now.</div></div></div>
-<div class="sm" data-cursor="View"><img fetchpriority="low" class="bg soft" src="img/a8.webp" alt="" loading="lazy"><div class="ov"><span class="lbl">02 &middot; Script</span><div style="font-size:18px;line-height:1.45">&ldquo;Wait, you have a pay-later plan? You can claim up to $2,500. Here&rsquo;s how to check in two minutes.&rdquo;</div><div class="row" style="margin-top:14px"><span style="opacity:.7">Words lock after your OK</span><span class="okb2">Approve</span></div></div></div>
-<div class="sm" data-cursor="Play"><img fetchpriority="low" class="bg" src="img/a0.webp" alt="" loading="lazy"><div class="shade"></div><div class="ov"><span class="lbl">03 &middot; Film</span><div class="row"><span>Voice + locked AI presenter</span><span class="wave" style="margin-left:auto"><i style="--h:14px;--k:0;background:#fff"></i><i style="--h:26px;--k:1;background:#fff"></i><i style="--h:18px;--k:2;background:#fff"></i><i style="--h:30px;--k:3;background:#fff"></i><i style="--h:20px;--k:4;background:#fff"></i><i style="--h:12px;--k:5;background:#fff"></i></span></div></div></div>
-<div class="sm" data-cursor="Play"><img fetchpriority="low" class="bg" src="img/a7.webp" alt="" loading="lazy"><div class="shade"></div><div class="ov"><span class="lbl">04 &middot; QC</span><div class="row"><span class="ck"><b>&#10003;</b> Lip sync</span><span class="ck"><b>&#10003;</b> Layout</span><span class="ck"><b>&#10003;</b> Facts</span><span class="ck"><b>&#10003;</b> Sound</span><span class="ck"><b>&#10003;</b> Frames</span></div></div></div>
-<div class="sm" data-cursor="Play"><img fetchpriority="low" class="bg" src="img/a12.webp" alt="" loading="lazy"><div class="shade"></div><div class="ov"><span class="lbl">05 &middot; Launch</span><div class="row"><span>Launch 4 ads to Meta?</span><span class="okb2">Go</span></div></div></div>
-<div class="sm"><div class="lchart"><i style="--h:22%;--k:0"></i><i style="--h:30%;--k:1"></i><i style="--h:27%;--k:2"></i><i style="--h:44%;--k:3"></i><i style="--h:58%;--k:4"></i><i style="--h:80%;--k:5"></i></div><div class="ov"><span class="lbl">06 &middot; Learn</span><div class="row"><span>Winners become new rules for the next batch</span><span class="okb2" style="background:#fff">43 winners</span></div></div></div></div></div>
+      <div class="st-right"><div class="st-media" id="stmedia"><div class="pxtile"><canvas id="pxh" width="240" height="240" aria-hidden="true"></canvas></div><div class="sm on" data-cursor="View"><img fetchpriority="low" class="bg soft" src="img/d09.webp" alt="" loading="lazy"><div class="ov"><span class="lbl">01 &middot; Brief</span><div class="bub me">Make 4 UGC ads for our new serum</div><div class="bub">On it. Reading the live page first.</div><div class="bub">Offer: 20% off the first order. Writing scripts now.</div></div></div>
+<div class="sm" data-cursor="View"><img fetchpriority="low" class="bg soft" src="img/d02.webp" alt="" loading="lazy"><div class="ov"><span class="lbl">02 &middot; Script</span><div style="font-size:18px;line-height:1.45">&ldquo;My skin in two weeks? I didn&rsquo;t believe it either. Here&rsquo;s what changed.&rdquo;</div><div class="row" style="margin-top:14px"><span style="opacity:.7">Words lock after your OK</span><span class="okb2">Approve</span></div></div></div>
+<div class="sm" data-cursor="Play"><img fetchpriority="low" class="bg" src="img/d01.webp" alt="" loading="lazy"><div class="shade"></div><div class="ov"><span class="lbl">03 &middot; Film</span><div class="row"><span>Voice + locked AI presenter</span><span class="wave" style="margin-left:auto"><i style="--h:14px;--k:0;background:#fff"></i><i style="--h:26px;--k:1;background:#fff"></i><i style="--h:18px;--k:2;background:#fff"></i><i style="--h:30px;--k:3;background:#fff"></i><i style="--h:20px;--k:4;background:#fff"></i><i style="--h:12px;--k:5;background:#fff"></i></span></div></div></div>
+<div class="sm" data-cursor="Play"><img fetchpriority="low" class="bg" src="img/d04.webp" alt="" loading="lazy"><div class="shade"></div><div class="ov"><span class="lbl">04 &middot; QC</span><div class="row"><span class="ck"><b>&#10003;</b> Lip sync</span><span class="ck"><b>&#10003;</b> Layout</span><span class="ck"><b>&#10003;</b> Facts</span><span class="ck"><b>&#10003;</b> Sound</span><span class="ck"><b>&#10003;</b> Frames</span></div></div></div>
+<div class="sm" data-cursor="Play"><img fetchpriority="low" class="bg" src="img/d06.webp" alt="" loading="lazy"><div class="shade"></div><div class="ov"><span class="lbl">05 &middot; Launch</span><div class="row"><span>Launch 4 ads to Meta?</span><span class="okb2">Go</span></div></div></div>
+<div class="sm"><div class="lchart"><i style="--h:22%;--k:0"></i><i style="--h:30%;--k:1"></i><i style="--h:27%;--k:2"></i><i style="--h:44%;--k:3"></i><i style="--h:58%;--k:4"></i><i style="--h:80%;--k:5"></i></div><div class="ov"><span class="lbl">06 &middot; Learn</span><div class="row"><span>Winners become new rules for the next batch</span><span class="okb2" style="background:#fff">3 new rules</span></div></div></div></div></div>
     </div>
   </div>
   <div class="stairs" id="stairs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -545,57 +559,50 @@ body.dark .cur span{background:var(--acc);color:#111}
 <!-- ADS -->
 <section id="ads" class="scr">
   <div class="wrap">
-    <h2 data-r>34+ styles, <span class="serif">each from a proven reference</span></h2>
+    <div class="nh"><b>03</b><span>The ads</span><i>Demo ads &middot; fictional brands</i></div>
+<h2 data-r>34+ styles, <span class="serif">each from a proven reference</span></h2>
     <div class="seg" id="adseg" role="tablist" aria-label="Filter sample ads" data-r style="--i:1">
       <span class="ind"></span>
-      <button class="on" data-f="all">All</button><button data-f="ugc">UGC selfie</button><button data-f="skit">AI skit</button><button data-f="hq">HQ reel</button><button data-f="motion">Motion &amp; animation</button><button data-f="card">Claim card</button>
-    </div>
+      <button class="on" data-f="all">All</button><button data-f="ugc">UGC selfie</button><button data-f="product">Product</button><button data-f="app">App demo</button><button data-f="talk">Podcast</button></div>
     <div class="ads" id="ads-grid">
-      <div class="ad" data-c="ugc" data-cursor="Play"><div class="pz"><img fetchpriority="low" src="img/a5.webp" alt="UGC selfie ad" loading="lazy" width="432" height="768"></div><span class="pl">&#9654;</span><span class="lb">UGC selfie</span></div>
-      <div class="ad" data-c="skit" data-cursor="Play"><div class="pz"><img fetchpriority="low" src="img/a8.webp" alt="AI skit ad" loading="lazy" width="432" height="768"></div><span class="pl">&#9654;</span><span class="lb">AI skit</span></div>
-      <div class="ad" data-c="hq" data-cursor="Play"><div class="pz"><img fetchpriority="low" src="img/a10.webp" alt="HQ reel ad" loading="lazy" width="432" height="768"></div><span class="pl">&#9654;</span><span class="lb">HQ reel</span></div>
-      <div class="ad" data-c="motion" data-cursor="Play"><div class="pz"><img fetchpriority="low" src="img/a57.webp" alt="Podcast style ad" loading="lazy" width="432" height="768"></div><span class="pl">&#9654;</span><span class="lb">Podcast</span></div>
-      <div class="ad" data-c="motion" data-cursor="Play"><div class="pz"><img fetchpriority="low" src="img/a60.webp" alt="Animated ad" loading="lazy" width="432" height="768"></div><span class="pl">&#9654;</span><span class="lb">Animation</span></div>
-      <div class="ad" data-c="motion" data-cursor="Play"><div class="pz"><img fetchpriority="low" src="img/a58.webp" alt="Desk demo ad" loading="lazy" width="432" height="768"></div><span class="pl">&#9654;</span><span class="lb">Desk demo</span></div>
-      <div class="ad" data-c="ugc" data-cursor="Play"><div class="pz"><img fetchpriority="low" src="img/a24.webp" alt="UGC car selfie ad" loading="lazy" width="432" height="768"></div><span class="pl">&#9654;</span><span class="lb">UGC car selfie</span></div>
-      <div class="ad" data-c="card" data-cursor="Play"><div class="pz"><img fetchpriority="low" src="img/a94.webp" alt="Claim card ad" loading="lazy" width="432" height="768"></div><span class="pl">&#9654;</span><span class="lb">Claim card</span></div>
-      <div class="ad" data-c="hq" data-cursor="Play"><div class="pz"><img fetchpriority="low" src="img/a12.webp" alt="HQ reel ad at a storefront" loading="lazy" width="432" height="768"></div><span class="pl">&#9654;</span><span class="lb">HQ reel</span></div>
-      <div class="ad" data-c="card" data-cursor="Play"><div class="pz"><img fetchpriority="low" src="img/a101.webp" alt="Proof insert ad" loading="lazy" width="432" height="768"></div><span class="pl">&#9654;</span><span class="lb">Proof insert</span></div>
-      <div class="ad" data-c="skit" data-cursor="Play"><div class="pz"><img fetchpriority="low" src="img/a7.webp" alt="AI skit ad" loading="lazy" width="432" height="768"></div><span class="pl">&#9654;</span><span class="lb">AI skit</span></div>
-      <div class="ad" data-c="card" data-cursor="Play"><div class="pz"><img fetchpriority="low" src="img/a34.webp" alt="Real funnel UI ad" loading="lazy" width="432" height="768"></div><span class="pl">&#9654;</span><span class="lb">Real funnel UI</span></div>
+      <div class="ad" data-c="ugc" data-cursor="Play"><div class="pz"><img fetchpriority="low" src="img/d01.webp" alt="Demo ad: UGC selfie" loading="lazy" width="432" height="768"></div><span class="pl">&#9654;</span><span class="lb">UGC selfie</span></div>
+      <div class="ad" data-c="ugc" data-cursor="Play"><div class="pz"><img fetchpriority="low" src="img/d02.webp" alt="Demo ad: UGC" loading="lazy" width="432" height="768"></div><span class="pl">&#9654;</span><span class="lb">UGC</span></div>
+      <div class="ad" data-c="app" data-cursor="Play"><div class="pz"><img fetchpriority="low" src="img/d03.webp" alt="Demo ad: App demo" loading="lazy" width="432" height="768"></div><span class="pl">&#9654;</span><span class="lb">App demo</span></div>
+      <div class="ad" data-c="ugc" data-cursor="Play"><div class="pz"><img fetchpriority="low" src="img/d04.webp" alt="Demo ad: UGC reaction" loading="lazy" width="432" height="768"></div><span class="pl">&#9654;</span><span class="lb">UGC reaction</span></div>
+      <div class="ad" data-c="product" data-cursor="Play"><div class="pz"><img fetchpriority="low" src="img/d05.webp" alt="Demo ad: Product" loading="lazy" width="432" height="768"></div><span class="pl">&#9654;</span><span class="lb">Product</span></div>
+      <div class="ad" data-c="product" data-cursor="Play"><div class="pz"><img fetchpriority="low" src="img/d06.webp" alt="Demo ad: Product reel" loading="lazy" width="432" height="768"></div><span class="pl">&#9654;</span><span class="lb">Product reel</span></div>
+      <div class="ad" data-c="ugc" data-cursor="Play"><div class="pz"><img fetchpriority="low" src="img/d07.webp" alt="Demo ad: UGC selfie" loading="lazy" width="432" height="768"></div><span class="pl">&#9654;</span><span class="lb">UGC selfie</span></div>
+      <div class="ad" data-c="product" data-cursor="Play"><div class="pz"><img fetchpriority="low" src="img/d08.webp" alt="Demo ad: Flat lay" loading="lazy" width="432" height="768"></div><span class="pl">&#9654;</span><span class="lb">Flat lay</span></div>
+      <div class="ad" data-c="talk" data-cursor="Play"><div class="pz"><img fetchpriority="low" src="img/d09.webp" alt="Demo ad: Podcast" loading="lazy" width="432" height="768"></div><span class="pl">&#9654;</span><span class="lb">Podcast</span></div>
+      <div class="ad" data-c="ugc" data-cursor="Play"><div class="pz"><img fetchpriority="low" src="img/d10.webp" alt="Demo ad: UGC demo" loading="lazy" width="432" height="768"></div><span class="pl">&#9654;</span><span class="lb">UGC demo</span></div>
+      <div class="ad" data-c="product" data-cursor="Play"><div class="pz"><img fetchpriority="low" src="img/d11.webp" alt="Demo ad: Studio product" loading="lazy" width="432" height="768"></div><span class="pl">&#9654;</span><span class="lb">Studio product</span></div>
+      <div class="ad" data-c="ugc" data-cursor="Play"><div class="pz"><img fetchpriority="low" src="img/d12.webp" alt="Demo ad: Unboxing" loading="lazy" width="432" height="768"></div><span class="pl">&#9654;</span><span class="lb">Unboxing</span></div>
     </div>
   </div>
 </section>
 
-<!-- RESULTS -->
+<!-- WHAT YOU GET -->
 <section id="results" class="scr">
   <div class="wrap">
-    <h2 data-r>Cheaper every month, <span class="serif">smarter every batch</span></h2>
+    <div class="nh"><b>04</b><span>What you get</span><i>Capabilities</i></div>
+    <h2 data-r>A whole studio, <span class="serif">minus the studio</span></h2>
     <div class="charts c3">
-      <div class="chart" data-w data-go><h3>Ads made in December</h3><div class="big"><span class="cnt" data-to="560">560</span>+</div>
-        <div class="spark"><i style="--h:30%;--k:0"></i><i style="--h:42%;--k:1"></i><i style="--h:38%;--k:2"></i><i style="--h:55%;--k:3"></i><i style="--h:64%;--k:4"></i><i style="--h:72%;--k:5"></i><i style="--h:90%;--k:6"></i><i style="--h:100%;--k:7"></i></div>
-        <div class="xl" style="padding:10px 0 0"><span style="text-align:left">401 videos + 165 statics</span></div></div>
-      <div class="chart" data-w data-go style="--i:1"><h3>Cost per finished video</h3><div class="big">$<span class="cnt" data-to="12.80" data-from="62.40" data-dec="2">12.80</span> <small>&darr; 79%</small></div>
-        <div class="cbar"><div><div class="v">$62.40</div><b style="height:150px;background:#D6D6D6"></b></div><div><div class="v">$12.80</div><b style="height:31px;background:var(--acc)"></b></div></div>
-        <div class="xl"><span>Nov</span><span>Dec</span></div></div>
-      <div class="chart" data-w data-go style="--i:2"><h3>Winning ads, by style</h3><div class="big"><span class="cnt" data-to="43">43</span></div>
-        <div class="hb">
-          <div class="r"><span>UGC selfie</span><i style="width:100%;--k:0"></i><b>18</b></div>
-          <div class="r"><span>AI skit</span><i style="width:67%;--k:1"></i><b>12</b></div>
-          <div class="r"><span>Short card</span><i style="width:28%;--k:2"></i><b>5</b></div>
-          <div class="r"><span>Statics</span><i style="width:17%;--k:3"></i><b>3</b></div>
-          <div class="r"><span>Other video</span><i style="width:17%;--k:4"></i><b>3</b></div>
-          <div class="r"><span>Presenter reels</span><i style="width:6%;--k:5"></i><b>2</b></div>
-        </div></div>
+      <div class="chart" data-w data-go><h3>Ad styles, each from a locked reference</h3><div class="big"><span class="cnt" data-to="34">34</span>+</div>
+        <div class="stl"><span>UGC selfie</span><span>Product reel</span><span>App demo</span><span>Podcast</span><span>Street interview</span><span>Unboxing</span><span>Skit</span><span>Animation</span><span>Statics</span></div></div>
+      <div class="chart" data-w data-go style="--i:1"><h3>Human approval per ad</h3><div class="big"><span class="cnt" data-to="1">1</span> <small style="background:#FFF1E6;color:#C25A12">the script</small></div>
+        <div class="flow"><span>Brief</span><span class="me">Script &middot; you</span><span>Voice</span><span>Video</span><span>Edit</span><span>QC</span><span>Launch</span></div></div>
+      <div class="chart" data-w data-go style="--i:2"><h3>Quality checks before anything ships</h3><div class="big"><span class="cnt" data-to="5">5</span></div>
+        <div class="hb qc"><div class="r"><span>Lip sync</span><i style="width:100%;--k:0"></i><b>&#10003;</b></div><div class="r"><span>Layout</span><i style="width:100%;--k:1"></i><b>&#10003;</b></div><div class="r"><span>Facts</span><i style="width:100%;--k:2"></i><b>&#10003;</b></div><div class="r"><span>Sound</span><i style="width:100%;--k:3"></i><b>&#10003;</b></div><div class="r"><span>Frames</span><i style="width:100%;--k:4"></i><b>&#10003;</b></div></div></div>
     </div>
-    <p class="note" data-r>Real numbers from one advertiser's Meta account, November to December 2026. Past results, not a promise.</p>
+    <p class="note" data-r>Every ad is 9:16 and ready for Meta, TikTok and Reels. Ads shown on this page are demo ads for fictional brands.</p>
   </div>
 </section>
 
 <!-- WHO -->
 <section id="teams" class="scr">
   <div class="wrap">
-    <h2 data-r>For teams that need <span class="serif">many ads, fast</span></h2>
+    <div class="nh"><b>05</b><span>Who it’s for</span><i>4 teams</i></div>
+<h2 data-r>For teams that need <span class="serif">many ads, fast</span></h2>
     <div class="teams" data-r style="--i:1">
       <div class="tlist" id="tlist" role="tablist" aria-label="Who it is for">
         <div class="bgs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -603,13 +610,13 @@ body.dark .cur span{background:var(--acc);color:#111}
         <button class="tbtn on" data-t="0" role="tab" aria-selected="true"><span class="ic">&#9650;</span><span>Performance marketers<small>More angles, faster tests</small></span></button>
         <button class="tbtn" data-t="1" role="tab" aria-selected="false"><span class="ic">&#9679;</span><span>Growth teams<small>One approval, zero production work</small></span></button>
         <button class="tbtn" data-t="2" role="tab" aria-selected="false"><span class="ic">&#9632;</span><span>Agencies<small>One process for every client</small></span></button>
-        <button class="tbtn" data-t="3" role="tab" aria-selected="false"><span class="ic">&#9670;</span><span>Lead gen and fintech<small>Where it was built and proven</small></span></button>
+        <button class="tbtn" data-t="3" role="tab" aria-selected="false"><span class="ic">&#9670;</span><span>DTC and app brands<small>Products, offers and apps</small></span></button>
       </div>
       <div class="tpanel">
-        <div class="tp on"><div><h3>Test 20+ new angles <span class="serif">every day</span></h3><ul><li>New hooks and angles written from your own winning ads</li><li>Every ad in 9:16 with captions, ready for Meta</li><li>A daily read of what sells, so budget follows the winners</li></ul></div><div><div class="tad" data-cursor="View"><img fetchpriority="low" src="img/a0.webp" alt="UGC selfie ad" loading="lazy"></div><div class="cap">UGC selfie, made in one pass</div></div></div>
-        <div class="tp"><div><h3>Approve the script. <span class="serif">That&rsquo;s it.</span></h3><ul><li>One approval per ad: the words lock after your OK</li><li>Voice, AI presenter, edit and 5 checks are handled</li><li>A short status while it works, never silence</li></ul></div><div><div class="tad" data-cursor="View"><img fetchpriority="low" src="img/a8.webp" alt="AI skit ad" loading="lazy"></div><div class="cap">AI skit from a locked reference</div></div></div>
-        <div class="tp"><div><h3>One process <span class="serif">for every client</span></h3><ul><li>Same flow, gates and checks for each brand</li><li>Cast, voice and claims rebuilt per client</li><li>Each new style is locked as a reference after the pilot</li></ul></div><div><div class="tad" data-cursor="View"><img fetchpriority="low" src="img/a12.webp" alt="HQ reel ad" loading="lazy"></div><div class="cap">HQ reel, brand-specific set</div></div></div>
-        <div class="tp"><div><h3>Built on <span class="serif">claim and offer funnels</span></h3><ul><li>Facts read from the live page: no fact, no script</li><li>Payout said early, with real funnel UI on screen</li><li>Proven on claim, refund and fintech offers</li></ul></div><div><div class="tad" data-cursor="View"><img fetchpriority="low" src="img/a34.webp" alt="Funnel UI ad" loading="lazy"></div><div class="cap">Real funnel UI insert</div></div></div>
+        <div class="tp on"><div><h3>Test 20+ new angles <span class="serif">every day</span></h3><ul><li>New hooks and angles written from your own winning ads</li><li>Every ad in 9:16 with captions, ready for Meta</li><li>A daily read of what sells, so budget follows the winners</li></ul></div><div><div class="tad" data-cursor="View"><img fetchpriority="low" src="img/d01.webp" alt="Demo UGC ad" loading="lazy"></div><div class="cap">UGC selfie, made in one pass</div></div></div>
+        <div class="tp"><div><h3>Approve the script. <span class="serif">That&rsquo;s it.</span></h3><ul><li>One approval per ad: the words lock after your OK</li><li>Voice, AI presenter, edit and 5 checks are handled</li><li>A short status while it works, never silence</li></ul></div><div><div class="tad" data-cursor="View"><img fetchpriority="low" src="img/d02.webp" alt="Demo UGC ad" loading="lazy"></div><div class="cap">UGC from a locked reference</div></div></div>
+        <div class="tp"><div><h3>One process <span class="serif">for every client</span></h3><ul><li>Same flow, gates and checks for each brand</li><li>Cast, voice and offers rebuilt per client</li><li>Each new style is locked as a reference after the pilot</li></ul></div><div><div class="tad" data-cursor="View"><img fetchpriority="low" src="img/d06.webp" alt="Demo product ad" loading="lazy"></div><div class="cap">Product reel, brand-specific set</div></div></div>
+        <div class="tp"><div><h3>Built for <span class="serif">products and apps</span></h3><ul><li>Facts read from your live product page: no fact, no script</li><li>Real product shots and app UI on screen</li><li>Works for DTC, apps and subscriptions</li></ul></div><div><div class="tad" data-cursor="View"><img fetchpriority="low" src="img/d03.webp" alt="Demo app ad" loading="lazy"></div><div class="cap">App demo with real UI</div></div></div>
       </div>
     </div>
     <div class="incl" data-w>
@@ -626,7 +633,8 @@ body.dark .cur span{background:var(--acc);color:#111}
 <!-- FAQ -->
 <section id="faq" class="scr">
   <div class="wrap faq">
-    <div data-r><h2>Questions, <span class="serif">answered</span></h2><p class="lead" style="font-size:17px">Anything else? <a href="https://t.me/editxbps" target="_blank" rel="noopener">Message us on Telegram</a> and a person replies.</p></div>
+    <div data-r><div class="nh"><b>06</b><span>FAQ</span><i>6 questions</i></div>
+<h2>Questions, <span class="serif">answered</span></h2><p class="lead" style="font-size:17px">Anything else? <a href="https://t.me/editxbps" target="_blank" rel="noopener">Message us on Telegram</a> and a person replies.</p></div>
     <div id="faqlist">
       <div class="q open" data-r><button aria-expanded="true">What do I need to start?<span class="pm"></span></button><div class="a"><div><p>Your offer page, a few of your best ads, brand assets, and accounts for the AI tools (voice, video and ads). We help you set it all up.</p></div></div></div>
       <div class="q" data-r style="--i:1"><button aria-expanded="false">How long does one ad take?<span class="pm"></span></button><div class="a"><div><p>About 1 to 1.5 hours after you approve the script. A batch of 4 takes 2 to 2.5 hours, and 40 ads take about half a day.</p></div></div></div>
@@ -642,10 +650,10 @@ body.dark .cur span{background:var(--acc);color:#111}
 <section id="contact" class="scr" style="justify-content:space-between">
   <div class="wrap" style="margin-top:auto;margin-bottom:auto;width:100%">
     <div class="cta" data-w>
-      <div class="fc blur hide-sm" data-p="0.5" style="left:40px;top:60px;width:130px"><div class="fl"><div class="card"><img fetchpriority="low" src="img/a1.webp" alt="" loading="lazy"></div></div></div>
-      <div class="fc" data-p="1" style="left:70px;top:290px"><div class="fl" style="--fd:-2s"><div class="card" style="--rot:-4deg"><img fetchpriority="low" src="img/a56.webp" alt="" loading="lazy"></div></div></div>
-      <div class="fc" data-p="1.1" style="right:90px;top:40px"><div class="fl" style="--fd:-4s"><div class="card" style="--rot:4deg"><img fetchpriority="low" src="img/a106.webp" alt="" loading="lazy"></div></div></div>
-      <div class="fc blur hide-sm" data-p="0.5" style="right:40px;top:330px;width:140px"><div class="fl"><div class="card"><img fetchpriority="low" src="img/a48.webp" alt="" loading="lazy"></div></div></div>
+      <div class="fc blur hide-sm" data-p="0.5" style="left:40px;top:60px;width:130px"><div class="fl"><div class="card"><img fetchpriority="low" src="img/d10.webp" alt="" loading="lazy"></div></div></div>
+      <div class="fc" data-p="1" style="left:70px;top:290px"><div class="fl" style="--fd:-2s"><div class="card" style="--rot:-4deg"><img fetchpriority="low" src="img/d08.webp" alt="" loading="lazy"></div></div></div>
+      <div class="fc" data-p="1.1" style="right:90px;top:40px"><div class="fl" style="--fd:-4s"><div class="card" style="--rot:4deg"><img fetchpriority="low" src="img/d12.webp" alt="" loading="lazy"></div></div></div>
+      <div class="fc blur hide-sm" data-p="0.5" style="right:40px;top:330px;width:140px"><div class="fl"><div class="card"><img fetchpriority="low" src="img/d11.webp" alt="" loading="lazy"></div></div></div>
       <div class="in">
         <h2>Want <span class="serif">One Shot</span>?</h2>
         <p class="lead" style="margin:14px auto 0;text-align:center;max-width:540px">Message us with your brand and how many ads you need. We reply within a day.</p>
@@ -657,7 +665,7 @@ body.dark .cur span{background:var(--acc);color:#111}
     </div>
   </div>
   <footer><div class="wrap"><a class="wm" href="#top">One Shot<span class="sq"></span></a>
-  <div class="links"><a href="#how">How it works</a><a href="#ads">Ads</a><a href="#results">Results</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div><span>&copy; 2026 One Shot</span></div></footer>
+  <div class="links"><a href="#how">How it works</a><a href="#ads">Ads</a><a href="#results">What you get</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div><span>&copy; 2026 One Shot</span></div><div class="wrap"><div class="edge"><span>AI ad studio</span><span>Brief &rarr; script &rarr; film &rarr; QC &rarr; launch</span><span>One Shot v1</span></div></div></footer>
 </section>
 
 
@@ -683,9 +691,28 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
 $$('h2[data-r]').forEach(h=>{h.innerHTML='<span class="mk">'+h.innerHTML+'</span>';});
 $$('[data-r],[data-w],#bigline').forEach(el=>io.observe(el));
 
+/* pixel art engine: grid + scanline glitch morph */
+const SPR={"bubble": ".........................................KKKKKKKKKKKKKKKK...KOOOOOOOOOOOOOOOOK..KOOKKKKKKKKKKKOOOK..KOOOOOOOOOOOOOOOOK..KOOKKKKKKKKKOOOOOK..KOOOOOOOOOOOOOOOOK..KOOKKKKKKOOOOOOOOK..KOOOOOOOOOOOOOOOOK...KKKKKKOOKKKKKKKK.........KOK................KOK.................KK....KKKKKKK............KWWWWWWWK...........KWKWKWKWK...........KWWWWWWWK............KKKKKKK..........................................", "page": ".....................KKKKKKKKKKK.........KWWWWWWWWWKK........KWKKKKKKWWKWK.......KWWWWWWWWWKKKK......KWKKKKKKKKWWWK......KWWWWWWWWWWWWK......KWKKKKKKKKKKWK......KWWWWWWWWWWWWK......KWKKKKKKKWWWWK......KWWWWWWWWWWWWK......KWKKKKKKKKWWWK......KWWWWWWWWKKKKKKK....KWKKKKKKKOOOOOOOK...KWWWWWWWKOOOOOWOK...KWWWWWWWKOWOOWOOK...KWWWWWWWKOOWWOOOK...KKKKKKKKKOOOOOOOK...........KKKKKKKK.......................", "camera": "......................KKKK....KKKK.......KOOOOK..KOOOOK.....KOOKKOOKKOOKKOOK....KOOKKOOKKOOKKOOK.....KOOOOK..KOOOOK.......KKKK....KKKK.......KKKKKKKKKKKKKKK.....KSSSSSSSSSSSSSK.....KSKKKSSSSSSSSSKKKK..KSKOKSSSSSSSSSKBBK..KSKKKSSSSSSSSSKBBK..KSSSSSSSSSSSSSKBBK..KSSSSSSSSSSSSSKKKK..KSSSSSSSSSSSSSK.....KKKKKKKKKKKKKKK..........KK..KK.............KK....KK...........KK......KK..........................", "shield": ".............................................KKKKKKKKKK........KKOOOOOOOOOOKK.....KOOOOOOOOOOOOOOK....KOOOOOOOOOOOWWOK....KOOOOOOOOOOOWWOK....KOOOOOOOOOOWWOOK....KOOWWOOOOOWWOOOK....KOOOWWOOOWWOOOOK.....KOOOWWOWWOOOOK......KOOOOWWWOOOOOK.......KOOOOWOOOOOK.........KOOOOOOOOK...........KOOOOOOK.............KOOOOK...............KOOK.................KK.................................................", "rocket": ".............................KK.................KWWK...............KWWWWK..............KWWWWK.............KWWBBWWK............KWBBBBWK............KWWBBWWK............KWWWWWWK............KWWWWWWK...........KKWWWWWWKK.........KOKWWWWWWKOK.......KOOKWWWWWWKOOK......KOOKKKKKKKKOOK......KKK.KOOOOK.KKK...........KYYK...............KYOOYK...............KYYK.................KK.............................", "trophy": "...........................................KKKKKKKKKKKKKK....KKKYYYYYYYYYYYYKKK.KK.KYYYYYYYYYYWYK.KKK..KYYYYYYYYYYWYK..KK..KYYYYYYYYYYYYK..KKK.KYYYYYYYYYYYYK.KK.KKKYYYYYYYYYYYYKKK....KKYYYYYYYYYYKK.......KKYYYYYYYYKK..........KKYYYYKK..............KYYK................KYYK..............KKKKKKKK...........KOOOOOOOOK..........KOOOOOOOOK..........KKKKKKKKKK............................................."};
+const PAL={K:'#111111',O:'#FF9F5A',W:'#FFFFFF',S:'#3C3C3C',B:'#6FA8FF',Y:'#FFD25A',G:'#4CC38A'};
+function PixelArt(cv,opt={}){const N=24,ctx=cv.getContext('2d'),grid=opt.grid!==false;let cur=null,raf=0;
+ const cell=cv.width/N;
+ function row(spr,r,dx=0){if(!spr)return;const y=r-2;if(y<0||y>=20)return;for(let x=0;x<20;x++){const c=spr[y*20+x];if(c!=='.'){ctx.fillStyle=PAL[c];ctx.fillRect((x+2+dx)*cell,r*cell,cell+.5,cell+.5);}}}
+ function base(){ctx.clearRect(0,0,cv.width,cv.height);if(!grid)return;ctx.strokeStyle='rgba(0,0,0,.07)';ctx.lineWidth=1;ctx.beginPath();for(let i=0;i<=N;i++){const p=Math.round(i*cell)+.5;ctx.moveTo(p,0);ctx.lineTo(p,cv.height);ctx.moveTo(0,p);ctx.lineTo(cv.width,p);}ctx.stroke();}
+ function draw(spr){base();for(let r=0;r<N;r++)row(spr,r);}
+ function to(name,instant){const nxt=SPR[name];if(!nxt||nxt===cur)return;cancelAnimationFrame(raf);
+  if(instant||RM||!cur){cur=nxt;draw(cur);return;}
+  const old=cur;cur=nxt;const D=520,t0=performance.now(),band=4;let last=-1;
+  const f=n=>{const p=Math.min(1,(n-t0)/D);const b=Math.floor(p*(N+band));if(b!==last){last=b;base();
+    for(let r=0;r<N;r++){if(r<b-band)row(nxt,r);else if(r>b)row(old,r);else{const pick=Math.random()<.5?old:nxt;row(pick,r,Math.round((Math.random()-.5)*4));
+      if(Math.random()<.35){ctx.fillStyle=Math.random()<.5?PAL.O:PAL.K;ctx.fillRect(Math.floor(Math.random()*N*.6)*cell,r*cell+cell*.35,Math.floor(N*(.2+Math.random()*.5))*cell,cell*.3);}}}}
+   if(p<1)raf=requestAnimationFrame(f);};raf=requestAnimationFrame(f);}
+ return {to,draw};}
+const pxS=PixelArt($('#pxs')),pxH=PixelArt($('#pxh'),{grid:true});
+pxS.to('bubble',true);pxH.to('bubble',true);
+
 /* statement rows (cal.com style) */
-const rws=$$('#rows .rw'),cvs=$$('#cv .sm');let ri=0,rT=0,rPause=false;
-function setR(i){if(i===ri)return;cvs.forEach((m,k)=>{m.classList.toggle('was',k===ri);m.classList.toggle('on',k===i);});ri=i;rws.forEach((r,k)=>r.classList.toggle('on',k===i));}
+const rws=$$('#rows .rw'),RS=['bubble','page','camera'],RN=['Brief','Script','Finished ad'];let ri=0,rT=0,rPause=false;
+function setR(i){if(i===ri)return;ri=i;pxS.to(RS[i]);$('#pxcap').textContent=RN[i];rws.forEach((r,k)=>r.classList.toggle('on',k===i));}
 rws.forEach((r,i)=>{r.addEventListener('click',()=>{setR(i);rPause=true;});r.addEventListener('mouseenter',()=>{setR(i);rPause=true;});});
 $('#rows').addEventListener('mouseleave',()=>rPause=false);
 if(!RM)rT=setInterval(()=>{if(!rPause&&document.visibilityState==='visible')setR((ri+1)%rws.length);},3600);
@@ -723,7 +750,8 @@ new IntersectionObserver(es=>es.forEach(e=>document.body.classList.toggle('dark'
 
 /* pinned story */
 const lis=$$('#stlist li'),sms=$$('#stmedia .sm'),sbar=$('#stbar');let si=0;
-function setS(i){if(i===si)return;sms.forEach((m,k)=>{m.classList.toggle('was',k===si);m.classList.toggle('on',k===i);});si=i;lis.forEach((l,k)=>l.classList.toggle('on',k===i));}
+const HS=['bubble','page','camera','shield','rocket','trophy'];
+function setS(i){if(i===si)return;pxH.to(HS[i]);sms.forEach((m,k)=>{m.classList.toggle('was',k===si);m.classList.toggle('on',k===i);});si=i;lis.forEach((l,k)=>l.classList.toggle('on',k===i));}
 function fallback(){
  $$('#stairs i').forEach(c=>c.style.transform='scaleY(1)');
  const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setS(+e.target.dataset.s);}),{rootMargin:'-45% 0px -45% 0px'});lis.forEach(l=>{so.observe(l);l.onclick=()=>setS(+l.dataset.s);});
