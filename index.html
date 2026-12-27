@@ -161,9 +161,9 @@ h2 .serif{font-size:1.15em}
 /* ADS */
 .ads{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:30px}
 .ad{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.08);transition:transform .5s var(--spring),box-shadow .4s var(--out),opacity .4s var(--out);background:#ddd}
-.ad img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--out)}
+.ad .pz img{transition:transform 1.4s var(--out)}
 .ad:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(0,0,0,.16)}
-.ad:hover img{transform:scale(1.07)}
+.ad:hover .pz img{transform:scale(1.07)}
 .ad.hide{opacity:.12;transform:scale(.97);pointer-events:none}
 .ad .lb{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600}
 .ad .pl{position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;transition:transform .45s var(--spring),background .3s}
@@ -247,6 +247,105 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;color
 footer .links{display:flex;gap:28px;flex-wrap:wrap}
 footer a{text-decoration:none;transition:color .2s}footer a:hover{color:var(--ink)}
 
+
+/* ===== ToyFight-style interactions ===== */
+body{transition:background-color .9s var(--out),color .9s var(--out)}
+body.dark{background:#0E0E0E}
+body.dark .nav.compact{background:rgba(14,14,14,.72);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+body.dark .nav .wm{color:#F2F2F0}
+body.dark .nav .line{color:#F2F2F0;border-color:#F2F2F0}
+.nav .wm,.nav .line{transition:color .6s,border-color .6s,background .25s,transform .45s var(--spring)}
+/* masked heading rise */
+h2[data-r]{opacity:1;transform:none}
+h2[data-r] .mk{display:inline-block;transform:translateY(46px);clip-path:inset(0 0 100% 0);transition:transform 1.1s var(--out),clip-path 1.1s var(--out);transition-delay:calc(var(--i,0)*70ms)}
+h2[data-r].in .mk{transform:none;clip-path:inset(-20% -5% -30% -5%)}
+/* wipe reveal */
+[data-w]{clip-path:inset(14% 0 0 0 round 24px);opacity:0;transform:translateY(20px);transition:clip-path 1.2s var(--out),opacity .7s var(--out),transform 1.2s var(--out)}
+[data-w].in{clip-path:inset(0 0 0 0 round 24px);opacity:1;transform:none}
+/* editorial statement */
+.ed{padding:150px 0 90px}
+.big{font-size:84px;line-height:1.06;letter-spacing:-3.2px;font-weight:600}
+.big .ln{display:block;overflow:hidden;padding:.04em 0 .1em}
+.big .ln>span{display:inline-block;transform:translateY(110%);transition:transform 1.15s var(--out);transition-delay:calc(var(--k)*110ms)}
+.big.in .ln>span{transform:none}
+.big .serif{font-size:1.1em}
+.chip{display:inline-flex;align-items:center;justify-content:center;gap:.22em;height:.86em;padding:0 .34em;border-radius:.22em;vertical-align:.02em;font-size:.6em;letter-spacing:-.6px;font-weight:600;transition:transform .5s var(--spring)}
+.chip:hover{transform:rotate(-3deg) scale(1.06)}
+.chip.o{background:var(--acc);color:#1b1b1b}
+.chip.k{background:#111;color:#fff;font-family:var(--px);font-size:.4em;height:1.3em;letter-spacing:1px;font-weight:700}
+.chip.ol{border:.06em solid currentColor;font-size:.46em;height:1.15em}
+.chip.ims{padding:0;gap:0;background:none;height:.9em}
+.chip.ims img{height:100%;width:auto;aspect-ratio:9/16;object-fit:cover;border-radius:.12em;box-shadow:0 6px 16px rgba(0,0,0,.18);margin-left:-.22em;border:.04em solid #fff}
+.chip.ims img:first-child{margin-left:0;transform:rotate(-6deg)}.chip.ims img:last-child{transform:rotate(6deg)}
+.ed-foot{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;margin-top:56px;border-top:1px solid var(--line);padding-top:28px}
+.ed-foot p{max-width:560px;color:var(--ink2);font-size:18px;line-height:1.55}
+/* pinned story (How it works) */
+#how{padding:120px 0 0;position:relative;color:var(--ink)}
+body.dark #how{--ink:#F2F2F0;--ink2:#9C9C9C;--ink3:#6A6A6A;--line:rgba(255,255,255,.12)}
+.story{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center;min-height:100vh;padding:40px 0}
+.st-list{list-style:none;margin-top:34px;position:relative;padding-left:26px}
+.st-list:before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;background:var(--line);border-radius:2px}
+.st-bar{position:absolute;left:0;top:8px;width:2px;height:calc(100% - 16px);background:var(--acc);transform-origin:top;transform:scaleY(0);border-radius:2px}
+.st-list li{display:grid;grid-template-columns:46px 1fr;padding:11px 0;opacity:.28;transition:opacity .5s var(--out),transform .7s var(--spring);cursor:pointer}
+.st-list li:hover{opacity:.6}
+.st-list li.on{opacity:1;transform:translateX(8px)}
+.st-list .no{font-family:var(--px);font-size:13px;color:var(--acc);padding-top:10px}
+.st-list h3{font-size:32px;font-weight:600;letter-spacing:-.9px;display:flex;align-items:center;gap:10px}
+.st-list h3 .gate{font-size:11px;letter-spacing:.8px;text-transform:uppercase;background:var(--acc);color:#1b1b1b;border-radius:999px;padding:4px 9px;font-weight:700}
+.st-list p{font-size:16.5px;line-height:1.5;color:var(--ink2);display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .6s var(--out),opacity .45s}
+.st-list p>span{overflow:hidden}
+.st-list li.on p{grid-template-rows:1fr;opacity:1}
+.st-list .mimg{display:none}
+.st-media{position:relative;height:min(76vh,640px);border-radius:28px;overflow:hidden;background:#161616;box-shadow:0 40px 80px rgba(0,0,0,.35)}
+.sm{position:absolute;inset:0;background:#161616;clip-path:inset(100% 0 0 0);transition:clip-path 1.05s var(--out);z-index:0}
+.sm.was{clip-path:inset(0 0 0 0);z-index:1;transition:none}
+.sm.on{clip-path:inset(0 0 0 0);z-index:2}
+.sm .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.18);transition:transform 1.6s var(--out)}
+.sm.on .bg{transform:scale(1)}
+.sm .bg.soft{filter:blur(18px) brightness(.55);transform:scale(1.3)}
+.sm.on .bg.soft{transform:scale(1.2)}
+.sm .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.55))}
+.ov{position:absolute;left:24px;right:24px;bottom:24px;background:rgba(22,22,22,.55);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:18px 20px;color:#fff;font-size:15px;transform:translateY(24px);opacity:0;transition:transform .9s var(--spring) .35s,opacity .6s .35s}
+.sm.on .ov{transform:none;opacity:1}
+.ov .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ov .lbl{font-family:var(--px);font-size:11px;letter-spacing:1px;color:var(--acc);margin-bottom:10px;display:block}
+.bub{background:#fff;color:#111;border-radius:16px 16px 16px 4px;padding:10px 14px;display:inline-block;margin:4px 0;max-width:85%}
+.bub.me{background:var(--acc);border-radius:16px 16px 4px 16px;margin-left:auto;display:block;width:fit-content}
+.okb2{margin-left:auto;background:var(--acc);color:#1b1b1b;border-radius:999px;padding:9px 18px;font-weight:700}
+.ck{background:rgba(255,255,255,.12);border-radius:999px;padding:7px 12px;font-size:14px}
+.ck b{color:#7EE0A4}
+.lchart{position:absolute;inset:0;display:flex;align-items:flex-end;gap:14px;padding:60px 40px 150px}
+.lchart i{flex:1;background:#2b2b2b;border-radius:10px 10px 0 0;height:var(--h);transform-origin:bottom;transform:scaleY(.2);transition:transform 1.2s var(--spring);transition-delay:calc(var(--k)*90ms + .2s)}
+.lchart i:last-child{background:var(--acc)}
+.sm.on .lchart i{transform:none}
+/* pixel stairs */
+.stairs{display:flex;height:180px;margin-top:80px}
+.stairs i{flex:1;background:var(--bg2);transform-origin:bottom;transform:scaleY(0)}
+/* ads grid media reveal */
+.ad .pz{position:absolute;inset:0}
+.ad .pz img{width:100%;height:100%;object-fit:cover}
+/* custom cursor */
+.cur{position:fixed;left:0;top:0;z-index:300;pointer-events:none;display:none;will-change:transform}
+.has-cur .cur{display:block}
+.cur i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--acc);transition:transform .45s var(--spring),opacity .3s}
+.cur span{position:absolute;left:-42px;top:-42px;width:84px;height:84px;border-radius:50%;background:#111;color:#fff;font-family:var(--px);font-size:12px;letter-spacing:1px;display:flex;align-items:center;justify-content:center;transform:scale(0);transition:transform .55s var(--spring)}
+body.dark .cur span{background:var(--acc);color:#111}
+.cur.big span{transform:scale(1)}.cur.big i{transform:scale(0)}
+.cur.link i{transform:scale(2.6);opacity:.5}
+.has-cur [data-cursor]{cursor:none}
+@media (max-width:1100px){.big{font-size:64px;letter-spacing:-2.4px}}
+@media (max-width:767px){
+ .big{font-size:42px;letter-spacing:-1.4px}
+ .ed{padding:100px 0 60px}.ed-foot{grid-template-columns:1fr}
+ .story{grid-template-columns:1fr;min-height:0;gap:0}
+ .st-right{display:none}
+ .st-list li{opacity:1;transform:none!important;grid-template-columns:36px 1fr;padding:16px 0}
+ .st-list p{grid-template-rows:1fr;opacity:1}
+ .st-list h3{font-size:26px}
+ .st-list .mimg{display:block;width:150px;aspect-ratio:9/16;object-fit:cover;border-radius:14px;margin-top:14px}
+ .stairs{height:90px;margin-top:40px}
+}
+
 /* RESPONSIVE */
 @media (max-width:1100px){
  .steps{grid-template-columns:repeat(2,1fr)}
@@ -313,12 +412,15 @@ footer a{text-decoration:none;transition:color .2s}footer a:hover{color:var(--in
 }
 @media (prefers-reduced-motion:reduce){
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
- [data-r]{opacity:1;transform:none}
+  [data-r],[data-w],h2[data-r] .mk{opacity:1;transform:none;clip-path:none}
+ .big .ln>span{transform:none}
+ .sm,.sm .bg{transition:none!important}
  .mq{animation:none!important}
 }
 </style></head>
 <body>
 
+<div class="cur" id="cur" aria-hidden="true"><i></i><span>Play</span></div>
 <nav class="nav" id="nav"><div class="wrap">
   <a class="wm" href="#top" aria-label="One Shot, back to top">One Shot<span class="sq"></span></a>
   <div class="cap"><a class="o mag" href="#contact"><b>+</b>Get One Shot</a><a class="d mag" href="#ads"><i></i>See the ads</a></div>
@@ -338,11 +440,27 @@ footer a{text-decoration:none;transition:color .2s}footer a:hover{color:var(--in
   <p class="tag"><b>Winning ads in one shot.</b> Brief in. Researched, scripted, filmed, edited and checked ad out.</p>
 </header>
 
+<!-- STATEMENT -->
+<section class="ed" id="statement">
+  <div class="wrap">
+    <h2 class="big" id="bigline">
+      <span class="ln"><span style="--k:0">Winning ads <span class="chip ims" data-cursor="View"><img fetchpriority="low" data-late="img/a0.webp" alt="" loading="lazy" width="432" height="768"><img fetchpriority="low" data-late="img/a12.webp" alt="" loading="lazy" width="432" height="768"><img fetchpriority="low" data-late="img/a7.webp" alt="" loading="lazy" width="432" height="768"></span> made in</span></span>
+      <span class="ln"><span style="--k:1"><span class="chip k">One Shot<span class="sq" style="--q:.14em;margin-left:.3em;margin-top:.25em"></span></span>. One brief <span class="chip o">&#10022; in</span>,</span></span>
+      <span class="ln"><span style="--k:2">a <span class="serif">finished, checked</span> ad</span></span>
+      <span class="ln"><span style="--k:3"><span class="chip ol">&#10003; 5 checks</span> out the other side.</span></span>
+    </h2>
+    <div class="ed-foot" data-r>
+      <p>One Shot is an AI ad studio. It reads the live offer page, studies what already wins, writes the script for your OK, then films, edits and checks every ad before it ships.</p>
+      <a class="btn dark mag" href="#how">See how it works &darr;</a>
+    </div>
+  </div>
+</section>
+
 <!-- ADS STRIP -->
 <section class="strip" id="strip">
   <div class="wrap hd" data-r><h2>The ads it <span class="serif">makes</span></h2><span class="sc" style="color:var(--ink3)">Real ads &middot; 9:16 &middot; made by One Shot</span></div>
-  <div class="mq r1" aria-hidden="true"><div class="mc" style="--rot:-2deg"><img data-src="img/a5.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:1.5deg"><img data-src="img/a8.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:-1deg"><img data-src="img/a10.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:2deg"><img data-src="img/a57.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:-1.5deg"><img data-src="img/a60.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:1deg"><img data-src="img/a58.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:-2deg"><img data-src="img/a24.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:1.5deg"><img data-src="img/a94.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:-1deg"><img data-src="img/a12.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:2deg"><img data-src="img/a101.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:-1.5deg"><img data-src="img/a7.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:1deg"><img data-src="img/a34.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:-2deg"><img data-src="img/a5.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:1.5deg"><img data-src="img/a8.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:-1deg"><img data-src="img/a10.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:2deg"><img data-src="img/a57.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:-1.5deg"><img data-src="img/a60.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:1deg"><img data-src="img/a58.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:-2deg"><img data-src="img/a24.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:1.5deg"><img data-src="img/a94.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:-1deg"><img data-src="img/a12.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:2deg"><img data-src="img/a101.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:-1.5deg"><img data-src="img/a7.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:1deg"><img data-src="img/a34.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div></div>
-  <div class="mq r2" aria-hidden="true"><div class="mc" style="--rot:-2deg"><img data-src="img/a0.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:1.5deg"><img data-src="img/a2.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:-1deg"><img data-src="img/a3.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:2deg"><img data-src="img/a43.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:-1.5deg"><img data-src="img/a45.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:1deg"><img data-src="img/a14.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:-2deg"><img data-src="img/a20.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:1.5deg"><img data-src="img/a37.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:-1deg"><img data-src="img/a1.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:2deg"><img data-src="img/a11.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:-1.5deg"><img data-src="img/a48.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:1deg"><img data-src="img/a106.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:-2deg"><img data-src="img/a0.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:1.5deg"><img data-src="img/a2.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:-1deg"><img data-src="img/a3.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:2deg"><img data-src="img/a43.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:-1.5deg"><img data-src="img/a45.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:1deg"><img data-src="img/a14.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:-2deg"><img data-src="img/a20.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:1.5deg"><img data-src="img/a37.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:-1deg"><img data-src="img/a1.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:2deg"><img data-src="img/a11.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:-1.5deg"><img data-src="img/a48.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" style="--rot:1deg"><img data-src="img/a106.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div></div>
+  <div class="mq r1" aria-hidden="true"><div class="mc" data-cursor="Play" style="--rot:-2deg"><img data-src="img/a5.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:1.5deg"><img data-src="img/a8.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:-1deg"><img data-src="img/a10.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:2deg"><img data-src="img/a57.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:-1.5deg"><img data-src="img/a60.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:1deg"><img data-src="img/a58.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:-2deg"><img data-src="img/a24.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:1.5deg"><img data-src="img/a94.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:-1deg"><img data-src="img/a12.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:2deg"><img data-src="img/a101.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:-1.5deg"><img data-src="img/a7.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:1deg"><img data-src="img/a34.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:-2deg"><img data-src="img/a5.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:1.5deg"><img data-src="img/a8.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:-1deg"><img data-src="img/a10.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:2deg"><img data-src="img/a57.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:-1.5deg"><img data-src="img/a60.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:1deg"><img data-src="img/a58.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:-2deg"><img data-src="img/a24.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:1.5deg"><img data-src="img/a94.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:-1deg"><img data-src="img/a12.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:2deg"><img data-src="img/a101.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:-1.5deg"><img data-src="img/a7.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:1deg"><img data-src="img/a34.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div></div>
+  <div class="mq r2" aria-hidden="true"><div class="mc" data-cursor="Play" style="--rot:-2deg"><img data-src="img/a0.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:1.5deg"><img data-src="img/a2.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:-1deg"><img data-src="img/a3.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:2deg"><img data-src="img/a43.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:-1.5deg"><img data-src="img/a45.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:1deg"><img data-src="img/a14.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:-2deg"><img data-src="img/a20.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:1.5deg"><img data-src="img/a37.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:-1deg"><img data-src="img/a1.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:2deg"><img data-src="img/a11.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:-1.5deg"><img data-src="img/a48.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:1deg"><img data-src="img/a106.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:-2deg"><img data-src="img/a0.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:1.5deg"><img data-src="img/a2.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:-1deg"><img data-src="img/a3.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:2deg"><img data-src="img/a43.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:-1.5deg"><img data-src="img/a45.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:1deg"><img data-src="img/a14.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:-2deg"><img data-src="img/a20.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:1.5deg"><img data-src="img/a37.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:-1deg"><img data-src="img/a1.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:2deg"><img data-src="img/a11.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:-1.5deg"><img data-src="img/a48.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div><div class="mc" data-cursor="Play" style="--rot:1deg"><img data-src="img/a106.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="432" height="768"></div></div>
 </section>
 
 <!-- STATS -->
@@ -362,33 +480,27 @@ footer a{text-decoration:none;transition:color .2s}footer a:hover{color:var(--in
   </div>
 </section>
 
-<!-- HOW -->
-<section id="how" style="padding-top:40px">
+<!-- HOW (pinned story, dark) -->
+<section id="how">
   <div class="wrap">
-    <h2 data-r>A whole ad team, <span class="serif">one message away</span></h2>
-    <p class="lead" data-r style="--i:1">Text it a brand. It checks the facts, studies what already wins, and makes the ad. You approve one thing: the script.</p>
-    <div class="stepper" id="stepper">
-      <div class="prog" data-r><i id="progbar"></i></div>
-      <div class="steps">
-        <div class="step" data-r style="--i:0" tabindex="0"><div class="num">01</div><h3>Brief</h3><p>Send a brand or a landing page. It reads the live page first: no fact, no script.</p>
-          <div class="viz"><span class="bubble">Make 4 ads for this claim page</span></div></div>
-        <div class="step" data-r style="--i:1" tabindex="0"><div class="num">02 <span class="badge">your only approval</span></div><h3>Script</h3><p>Written from your winning ads and real customer complaints. You OK it once and the words lock.</p>
-          <div class="viz">&ldquo;You can claim up to $2,500&hellip;&rdquo;<span class="okb">Approve</span></div></div>
-        <div class="step" data-r style="--i:2" tabindex="0"><div class="num">03</div><h3>AI video</h3><p>Natural voice, a locked AI presenter and an edit that copies a proven reference style.</p>
-          <div class="viz"><div class="wave"><i style="--h:14px;--k:0"></i><i style="--h:30px;--k:1"></i><i style="--h:20px;--k:2"></i><i style="--h:38px;--k:3"></i><i style="--h:24px;--k:4"></i><i style="--h:32px;--k:5"></i><i style="--h:12px;--k:6"></i><i style="--h:26px;--k:7"></i></div><div class="mini" style="margin-left:auto"><img src="img/a1.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/a43.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/a48.webp" alt="" loading="lazy"></div></div></div>
-        <div class="step" data-r style="--i:3" tabindex="0"><div class="num">04</div><h3>5-pass QC</h3><p>Lip sync, layout, facts, sound and full-res frames. Anything that fails is redone.</p>
-          <div class="viz"><div class="tick"><span>&#10003; Lip sync</span><span>&#10003; Facts</span></div><div class="tick"><span>&#10003; Layout</span><span>&#10003; Sound</span></div><div class="tick"><span>&#10003; Frames</span><span>&nbsp;</span></div></div></div>
-        <div class="step" data-r style="--i:4" tabindex="0"><div class="num">05</div><h3>Launch</h3><p>Ready for Meta with the right link and copy. It goes live only on your exact go.</p>
-          <div class="viz"><span class="bubble">Launch the 4 ads?</span><span class="okb d">Go</span></div></div>
-        <div class="step" data-r style="--i:5" tabindex="0"><div class="num">06</div><h3>Learn</h3><p>It watches sales every day. Winners become rules, so every batch starts smarter.</p>
-          <div class="viz"><div class="bars"><i style="--h:20px"></i><i style="--h:28px"></i><i style="--h:24px"></i><i style="--h:36px"></i><i style="--h:44px"></i><i style="--h:56px"></i></div><span style="margin-left:auto">winners &rarr; new rules</span></div></div>
+    <div class="story" id="story">
+      <div class="st-left">
+        <h2 data-r>A whole ad team, <span class="serif">one message away</span></h2>
+        <ol class="st-list" id="stlist"><span class="st-bar" id="stbar"></span><li class="on" data-s="0"><span class="no">01</span><div><h3>Brief</h3><p><span>Send a brand or a landing page. It reads the live page first: no fact, no script.</span></p><img fetchpriority="low" class="mimg" src="img/a45.webp" alt="" loading="lazy" width="432" height="768"></div></li><li data-s="1"><span class="no">02</span><div><h3>Script <span class="gate">your only approval</span></h3><p><span>Written from your winning ads and real customer complaints. You OK it once and the words lock.</span></p><img fetchpriority="low" class="mimg" src="img/a8.webp" alt="" loading="lazy" width="432" height="768"></div></li><li data-s="2"><span class="no">03</span><div><h3>Film</h3><p><span>Natural voice, a locked AI presenter and an edit that copies a proven reference style.</span></p><img fetchpriority="low" class="mimg" src="img/a0.webp" alt="" loading="lazy" width="432" height="768"></div></li><li data-s="3"><span class="no">04</span><div><h3>QC</h3><p><span>Five checks: lip sync, layout, facts, sound and full-res frames. Anything that fails is redone.</span></p><img fetchpriority="low" class="mimg" src="img/a7.webp" alt="" loading="lazy" width="432" height="768"></div></li><li data-s="4"><span class="no">05</span><div><h3>Launch</h3><p><span>Ready for Meta with the right link and copy. It goes live only on your exact go.</span></p><img fetchpriority="low" class="mimg" src="img/a12.webp" alt="" loading="lazy" width="432" height="768"></div></li><li data-s="5"><span class="no">06</span><div><h3>Learn</h3><p><span>It watches sales every day. Winners become rules, so every batch starts smarter.</span></p><img fetchpriority="low" class="mimg" src="img/a3.webp" alt="" loading="lazy" width="432" height="768"></div></li></ol>
       </div>
+      <div class="st-right"><div class="st-media" id="stmedia"><div class="sm on" data-cursor="View"><img fetchpriority="low" class="bg soft" src="img/a45.webp" alt="" loading="lazy"><div class="ov"><span class="lbl">01 &middot; Brief</span><div class="bub me">Make 4 UGC ads for this claim page</div><div class="bub">On it. Reading the live page first.</div><div class="bub">Payout up to $2,500, closes Jan 31. Writing scripts now.</div></div></div>
+<div class="sm" data-cursor="View"><img fetchpriority="low" class="bg soft" src="img/a8.webp" alt="" loading="lazy"><div class="ov"><span class="lbl">02 &middot; Script</span><div style="font-size:18px;line-height:1.45">&ldquo;Wait, you have a pay-later plan? You can claim up to $2,500. Here&rsquo;s how to check in two minutes.&rdquo;</div><div class="row" style="margin-top:14px"><span style="opacity:.7">Words lock after your OK</span><span class="okb2">Approve</span></div></div></div>
+<div class="sm" data-cursor="Play"><img fetchpriority="low" class="bg" src="img/a0.webp" alt="" loading="lazy"><div class="shade"></div><div class="ov"><span class="lbl">03 &middot; Film</span><div class="row"><span>Voice + locked AI presenter</span><span class="wave" style="margin-left:auto"><i style="--h:14px;--k:0;background:#fff"></i><i style="--h:26px;--k:1;background:#fff"></i><i style="--h:18px;--k:2;background:#fff"></i><i style="--h:30px;--k:3;background:#fff"></i><i style="--h:20px;--k:4;background:#fff"></i><i style="--h:12px;--k:5;background:#fff"></i></span></div></div></div>
+<div class="sm" data-cursor="Play"><img fetchpriority="low" class="bg" src="img/a7.webp" alt="" loading="lazy"><div class="shade"></div><div class="ov"><span class="lbl">04 &middot; QC</span><div class="row"><span class="ck"><b>&#10003;</b> Lip sync</span><span class="ck"><b>&#10003;</b> Layout</span><span class="ck"><b>&#10003;</b> Facts</span><span class="ck"><b>&#10003;</b> Sound</span><span class="ck"><b>&#10003;</b> Frames</span></div></div></div>
+<div class="sm" data-cursor="Play"><img fetchpriority="low" class="bg" src="img/a12.webp" alt="" loading="lazy"><div class="shade"></div><div class="ov"><span class="lbl">05 &middot; Launch</span><div class="row"><span>Launch 4 ads to Meta?</span><span class="okb2">Go</span></div></div></div>
+<div class="sm"><div class="lchart"><i style="--h:22%;--k:0"></i><i style="--h:30%;--k:1"></i><i style="--h:27%;--k:2"></i><i style="--h:44%;--k:3"></i><i style="--h:58%;--k:4"></i><i style="--h:80%;--k:5"></i></div><div class="ov"><span class="lbl">06 &middot; Learn</span><div class="row"><span>Winners become new rules for the next batch</span><span class="okb2" style="background:#fff">43 winners</span></div></div></div></div></div>
     </div>
   </div>
+  <div class="stairs" id="stairs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </section>
 
 <!-- ADS -->
-<section id="ads" style="background:#fff">
+<section id="ads">
   <div class="wrap">
     <h2 data-r>34+ styles, <span class="serif">each from a proven reference</span></h2>
     <div class="seg" id="adseg" role="tablist" aria-label="Filter sample ads" data-r style="--i:1">
@@ -396,18 +508,18 @@ footer a{text-decoration:none;transition:color .2s}footer a:hover{color:var(--in
       <button class="on" data-f="all">All</button><button data-f="ugc">UGC selfie</button><button data-f="skit">AI skit</button><button data-f="hq">HQ reel</button><button data-f="motion">Motion &amp; animation</button><button data-f="card">Claim card</button>
     </div>
     <div class="ads" id="ads-grid">
-      <div class="ad" data-c="ugc" data-r style="--i:0"><img src="img/a5.webp" alt="UGC selfie ad" loading="lazy" width="432" height="768"><span class="pl">&#9654;</span><span class="lb">UGC selfie</span></div>
-      <div class="ad" data-c="skit" data-r style="--i:1"><img src="img/a8.webp" alt="AI skit ad" loading="lazy" width="432" height="768"><span class="pl">&#9654;</span><span class="lb">AI skit</span></div>
-      <div class="ad" data-c="hq" data-r style="--i:2"><img src="img/a10.webp" alt="HQ reel ad" loading="lazy" width="432" height="768"><span class="pl">&#9654;</span><span class="lb">HQ reel</span></div>
-      <div class="ad" data-c="motion" data-r style="--i:3"><img src="img/a57.webp" alt="Podcast style ad" loading="lazy" width="432" height="768"><span class="pl">&#9654;</span><span class="lb">Podcast</span></div>
-      <div class="ad" data-c="motion" data-r style="--i:4"><img src="img/a60.webp" alt="Animated ad" loading="lazy" width="432" height="768"><span class="pl">&#9654;</span><span class="lb">Animation</span></div>
-      <div class="ad" data-c="motion" data-r style="--i:5"><img src="img/a58.webp" alt="Desk demo ad" loading="lazy" width="432" height="768"><span class="pl">&#9654;</span><span class="lb">Desk demo</span></div>
-      <div class="ad" data-c="ugc" data-r style="--i:0"><img src="img/a24.webp" alt="UGC car selfie ad" loading="lazy" width="432" height="768"><span class="pl">&#9654;</span><span class="lb">UGC car selfie</span></div>
-      <div class="ad" data-c="card" data-r style="--i:1"><img src="img/a94.webp" alt="Claim card ad" loading="lazy" width="432" height="768"><span class="pl">&#9654;</span><span class="lb">Claim card</span></div>
-      <div class="ad" data-c="hq" data-r style="--i:2"><img src="img/a12.webp" alt="HQ reel ad at a storefront" loading="lazy" width="432" height="768"><span class="pl">&#9654;</span><span class="lb">HQ reel</span></div>
-      <div class="ad" data-c="card" data-r style="--i:3"><img src="img/a101.webp" alt="Proof insert ad" loading="lazy" width="432" height="768"><span class="pl">&#9654;</span><span class="lb">Proof insert</span></div>
-      <div class="ad" data-c="skit" data-r style="--i:4"><img src="img/a7.webp" alt="AI skit ad" loading="lazy" width="432" height="768"><span class="pl">&#9654;</span><span class="lb">AI skit</span></div>
-      <div class="ad" data-c="card" data-r style="--i:5"><img src="img/a34.webp" alt="Real funnel UI ad" loading="lazy" width="432" height="768"><span class="pl">&#9654;</span><span class="lb">Real funnel UI</span></div>
+      <div class="ad" data-c="ugc" data-cursor="Play"><div class="pz"><img fetchpriority="low" src="img/a5.webp" alt="UGC selfie ad" loading="lazy" width="432" height="768"></div><span class="pl">&#9654;</span><span class="lb">UGC selfie</span></div>
+      <div class="ad" data-c="skit" data-cursor="Play"><div class="pz"><img fetchpriority="low" src="img/a8.webp" alt="AI skit ad" loading="lazy" width="432" height="768"></div><span class="pl">&#9654;</span><span class="lb">AI skit</span></div>
+      <div class="ad" data-c="hq" data-cursor="Play"><div class="pz"><img fetchpriority="low" src="img/a10.webp" alt="HQ reel ad" loading="lazy" width="432" height="768"></div><span class="pl">&#9654;</span><span class="lb">HQ reel</span></div>
+      <div class="ad" data-c="motion" data-cursor="Play"><div class="pz"><img fetchpriority="low" src="img/a57.webp" alt="Podcast style ad" loading="lazy" width="432" height="768"></div><span class="pl">&#9654;</span><span class="lb">Podcast</span></div>
+      <div class="ad" data-c="motion" data-cursor="Play"><div class="pz"><img fetchpriority="low" src="img/a60.webp" alt="Animated ad" loading="lazy" width="432" height="768"></div><span class="pl">&#9654;</span><span class="lb">Animation</span></div>
+      <div class="ad" data-c="motion" data-cursor="Play"><div class="pz"><img fetchpriority="low" src="img/a58.webp" alt="Desk demo ad" loading="lazy" width="432" height="768"></div><span class="pl">&#9654;</span><span class="lb">Desk demo</span></div>
+      <div class="ad" data-c="ugc" data-cursor="Play"><div class="pz"><img fetchpriority="low" src="img/a24.webp" alt="UGC car selfie ad" loading="lazy" width="432" height="768"></div><span class="pl">&#9654;</span><span class="lb">UGC car selfie</span></div>
+      <div class="ad" data-c="card" data-cursor="Play"><div class="pz"><img fetchpriority="low" src="img/a94.webp" alt="Claim card ad" loading="lazy" width="432" height="768"></div><span class="pl">&#9654;</span><span class="lb">Claim card</span></div>
+      <div class="ad" data-c="hq" data-cursor="Play"><div class="pz"><img fetchpriority="low" src="img/a12.webp" alt="HQ reel ad at a storefront" loading="lazy" width="432" height="768"></div><span class="pl">&#9654;</span><span class="lb">HQ reel</span></div>
+      <div class="ad" data-c="card" data-cursor="Play"><div class="pz"><img fetchpriority="low" src="img/a101.webp" alt="Proof insert ad" loading="lazy" width="432" height="768"></div><span class="pl">&#9654;</span><span class="lb">Proof insert</span></div>
+      <div class="ad" data-c="skit" data-cursor="Play"><div class="pz"><img fetchpriority="low" src="img/a7.webp" alt="AI skit ad" loading="lazy" width="432" height="768"></div><span class="pl">&#9654;</span><span class="lb">AI skit</span></div>
+      <div class="ad" data-c="card" data-cursor="Play"><div class="pz"><img fetchpriority="low" src="img/a34.webp" alt="Real funnel UI ad" loading="lazy" width="432" height="768"></div><span class="pl">&#9654;</span><span class="lb">Real funnel UI</span></div>
     </div>
   </div>
 </section>
@@ -417,10 +529,10 @@ footer a{text-decoration:none;transition:color .2s}footer a:hover{color:var(--in
   <div class="wrap">
     <h2 data-r>Cheaper every month, <span class="serif">smarter every batch</span></h2>
     <div class="charts">
-      <div class="chart" data-r data-go><h3>Cost per finished video</h3><div class="big">$<span class="cnt" data-to="12.80" data-from="62.40" data-dec="2">12.80</span> <small>&darr; 79%</small></div>
+      <div class="chart" data-w data-go><h3>Cost per finished video</h3><div class="big">$<span class="cnt" data-to="12.80" data-from="62.40" data-dec="2">12.80</span> <small>&darr; 79%</small></div>
         <div class="cbar"><div><div class="v">$62.40</div><b style="height:170px;background:#D6D6D6"></b></div><div><div class="v">$12.80</div><b style="height:35px;background:var(--acc)"></b></div></div>
         <div class="xl"><span>November &middot; 276 videos</span><span>December &middot; 401 videos</span></div></div>
-      <div class="chart" data-r data-go style="--i:1"><h3>Winning ads, by style</h3><div class="big"><span class="cnt" data-to="43">43</span></div>
+      <div class="chart" data-w data-go style="--i:1"><h3>Winning ads, by style</h3><div class="big"><span class="cnt" data-to="43">43</span></div>
         <div class="hb">
           <div class="r"><span>UGC selfie</span><i style="width:100%;--k:0"></i><b>18</b></div>
           <div class="r"><span>AI skit</span><i style="width:67%;--k:1"></i><b>12</b></div>
@@ -435,7 +547,7 @@ footer a{text-decoration:none;transition:color .2s}footer a:hover{color:var(--in
 </section>
 
 <!-- WHO -->
-<section id="teams" style="background:#fff">
+<section id="teams">
   <div class="wrap">
     <h2 data-r>For teams that need <span class="serif">many ads, fast</span></h2>
     <div class="teams" data-r style="--i:1">
@@ -448,13 +560,13 @@ footer a{text-decoration:none;transition:color .2s}footer a:hover{color:var(--in
         <button class="tbtn" data-t="3" role="tab" aria-selected="false"><span class="ic">&#9670;</span><span>Lead gen and fintech<small>Where it was built and proven</small></span></button>
       </div>
       <div class="tpanel">
-        <div class="tp on"><div><h3>Test 20+ new angles <span class="serif">every day</span></h3><ul><li>New hooks and angles written from your own winning ads</li><li>Every ad in 9:16 with captions, ready for Meta</li><li>A daily read of what sells, so budget follows the winners</li></ul></div><div><div class="tad"><img src="img/a0.webp" alt="UGC selfie ad" loading="lazy"></div><div class="cap">UGC selfie, made in one pass</div></div></div>
-        <div class="tp"><div><h3>Approve the script. <span class="serif">That&rsquo;s it.</span></h3><ul><li>One approval per ad: the words lock after your OK</li><li>Voice, AI presenter, edit and 5 checks are handled</li><li>A short status while it works, never silence</li></ul></div><div><div class="tad"><img src="img/a8.webp" alt="AI skit ad" loading="lazy"></div><div class="cap">AI skit from a locked reference</div></div></div>
-        <div class="tp"><div><h3>One process <span class="serif">for every client</span></h3><ul><li>Same flow, gates and checks for each brand</li><li>Cast, voice and claims rebuilt per client</li><li>Each new style is locked as a reference after the pilot</li></ul></div><div><div class="tad"><img src="img/a12.webp" alt="HQ reel ad" loading="lazy"></div><div class="cap">HQ reel, brand-specific set</div></div></div>
-        <div class="tp"><div><h3>Built on <span class="serif">claim and offer funnels</span></h3><ul><li>Facts read from the live page: no fact, no script</li><li>Payout said early, with real funnel UI on screen</li><li>Proven on claim, refund and fintech offers</li></ul></div><div><div class="tad"><img src="img/a34.webp" alt="Funnel UI ad" loading="lazy"></div><div class="cap">Real funnel UI insert</div></div></div>
+        <div class="tp on"><div><h3>Test 20+ new angles <span class="serif">every day</span></h3><ul><li>New hooks and angles written from your own winning ads</li><li>Every ad in 9:16 with captions, ready for Meta</li><li>A daily read of what sells, so budget follows the winners</li></ul></div><div><div class="tad" data-cursor="View"><img fetchpriority="low" src="img/a0.webp" alt="UGC selfie ad" loading="lazy"></div><div class="cap">UGC selfie, made in one pass</div></div></div>
+        <div class="tp"><div><h3>Approve the script. <span class="serif">That&rsquo;s it.</span></h3><ul><li>One approval per ad: the words lock after your OK</li><li>Voice, AI presenter, edit and 5 checks are handled</li><li>A short status while it works, never silence</li></ul></div><div><div class="tad" data-cursor="View"><img fetchpriority="low" src="img/a8.webp" alt="AI skit ad" loading="lazy"></div><div class="cap">AI skit from a locked reference</div></div></div>
+        <div class="tp"><div><h3>One process <span class="serif">for every client</span></h3><ul><li>Same flow, gates and checks for each brand</li><li>Cast, voice and claims rebuilt per client</li><li>Each new style is locked as a reference after the pilot</li></ul></div><div><div class="tad" data-cursor="View"><img fetchpriority="low" src="img/a12.webp" alt="HQ reel ad" loading="lazy"></div><div class="cap">HQ reel, brand-specific set</div></div></div>
+        <div class="tp"><div><h3>Built on <span class="serif">claim and offer funnels</span></h3><ul><li>Facts read from the live page: no fact, no script</li><li>Payout said early, with real funnel UI on screen</li><li>Proven on claim, refund and fintech offers</li></ul></div><div><div class="tad" data-cursor="View"><img fetchpriority="low" src="img/a34.webp" alt="Funnel UI ad" loading="lazy"></div><div class="cap">Real funnel UI insert</div></div></div>
       </div>
     </div>
-    <div class="incl" data-r style="--i:2">
+    <div class="incl" data-w>
       <div>The One Shot playbook: 34+ styles with references</div>
       <div>Fact checks and script rules built in</div>
       <div>Voice, AI presenter and edit pipeline, in the cloud</div>
@@ -483,11 +595,11 @@ footer a{text-decoration:none;transition:color .2s}footer a:hover{color:var(--in
 <!-- CTA -->
 <section id="contact" style="padding-top:20px">
   <div class="wrap">
-    <div class="cta" data-r>
-      <div class="fc blur hide-sm" data-p="0.5" style="left:40px;top:60px;width:130px"><div class="fl"><div class="card"><img src="img/a1.webp" alt="" loading="lazy"></div></div></div>
-      <div class="fc" data-p="1" style="left:70px;top:290px"><div class="fl" style="--fd:-2s"><div class="card" style="--rot:-4deg"><img src="img/a56.webp" alt="" loading="lazy"></div></div></div>
-      <div class="fc" data-p="1.1" style="right:90px;top:40px"><div class="fl" style="--fd:-4s"><div class="card" style="--rot:4deg"><img src="img/a106.webp" alt="" loading="lazy"></div></div></div>
-      <div class="fc blur hide-sm" data-p="0.5" style="right:40px;top:330px;width:140px"><div class="fl"><div class="card"><img src="img/a48.webp" alt="" loading="lazy"></div></div></div>
+    <div class="cta" data-w>
+      <div class="fc blur hide-sm" data-p="0.5" style="left:40px;top:60px;width:130px"><div class="fl"><div class="card"><img fetchpriority="low" src="img/a1.webp" alt="" loading="lazy"></div></div></div>
+      <div class="fc" data-p="1" style="left:70px;top:290px"><div class="fl" style="--fd:-2s"><div class="card" style="--rot:-4deg"><img fetchpriority="low" src="img/a56.webp" alt="" loading="lazy"></div></div></div>
+      <div class="fc" data-p="1.1" style="right:90px;top:40px"><div class="fl" style="--fd:-4s"><div class="card" style="--rot:4deg"><img fetchpriority="low" src="img/a106.webp" alt="" loading="lazy"></div></div></div>
+      <div class="fc blur hide-sm" data-p="0.5" style="right:40px;top:330px;width:140px"><div class="fl"><div class="card"><img fetchpriority="low" src="img/a48.webp" alt="" loading="lazy"></div></div></div>
       <div class="in">
         <h2>Want <span class="serif">One Shot</span>?</h2>
         <p class="lead" style="margin:14px auto 0;text-align:center;max-width:540px">Message us with your brand and how many ads you need. We reply within a day.</p>
@@ -504,7 +616,7 @@ footer a{text-decoration:none;transition:color .2s}footer a:hover{color:var(--in
   <div class="links"><a href="#how">How it works</a><a href="#ads">Ads</a><a href="#results">Results</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div><span>&copy; 2026 One Shot</span></div></footer>
 
 <script>
-(()=>{
+addEventListener("DOMContentLoaded",()=>{
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 
@@ -521,7 +633,8 @@ function count(el){const to=+el.dataset.to,from=el.dataset.from!=null?+el.datase
 $$('.cnt').forEach(el=>{if(!RM)el.textContent=(el.dataset.from!=null?(+el.dataset.from):0).toFixed(+(el.dataset.dec||0));});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');
  if(el.hasAttribute('data-go'))el.classList.add('go');$$('.cnt',el).forEach(count);io.unobserve(el);}),{threshold:.18,rootMargin:'0px 0px -40px 0px'});
-$$('[data-r]').forEach(el=>io.observe(el));
+$$('h2[data-r]').forEach(h=>{h.innerHTML='<span class="mk">'+h.innerHTML+'</span>';});
+$$('[data-r],[data-w],#bigline').forEach(el=>io.observe(el));
 
 /* defer marquee images until near view */
 const strip=$('#strip');const loadStrip=()=>$$('img[data-src]',strip).forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src');});
@@ -555,17 +668,54 @@ $$('.tbtn',tl).forEach((b,i)=>b.addEventListener('click',()=>{$$('.tbtn',tl).for
 const placeInd=()=>{slide(seg,$('button.on',seg));slide(tl,$('.tbtn.on',tl));};
 placeInd();addEventListener('resize',placeInd);document.fonts&&document.fonts.ready.then(placeInd);
 
-/* stepper auto-advance */
-const steps=$$('.step'),bar=$('#progbar'),sp=$('#stepper');let cur=0,timer=0,paused=false,started=false;
-function setStep(i){cur=i;steps.forEach((s,k)=>s.classList.toggle('on',k===i));bar.style.transform=`scaleX(${(i+1)/steps.length})`;}
-function loop(){clearInterval(timer);if(RM)return;timer=setInterval(()=>{if(!paused)setStep((cur+1)%steps.length);},2600);}
-steps.forEach((s,i)=>{s.addEventListener('click',()=>{setStep(i);loop();});s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setStep(i);loop();}});});
-sp.addEventListener('mouseenter',()=>paused=true);sp.addEventListener('mouseleave',()=>paused=false);
-setStep(1);
-new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!started){started=true;setStep(0);loop();}});},{threshold:.3}).observe(sp);
+/* dark zone: background shifts cream -> near-black -> cream */
+new IntersectionObserver(es=>es.forEach(e=>document.body.classList.toggle('dark',e.isIntersecting)),{rootMargin:'-42% 0px -42% 0px'}).observe($('#story'));
+
+/* pinned story */
+const lis=$$('#stlist li'),sms=$$('#stmedia .sm'),sbar=$('#stbar');let si=0;
+function setS(i){if(i===si)return;sms.forEach((m,k)=>{m.classList.toggle('was',k===si);m.classList.toggle('on',k===i);});si=i;lis.forEach((l,k)=>l.classList.toggle('on',k===i));}
+function fallback(){
+ $$('#stairs i').forEach(c=>c.style.transform='scaleY(1)');
+ const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setS(+e.target.dataset.s);}),{rootMargin:'-45% 0px -45% 0px'});lis.forEach(l=>{so.observe(l);l.onclick=()=>setS(+l.dataset.s);});
+
+}
+function initMotion(){
+if(!(window.gsap&&window.ScrollTrigger))return fallback();
+{gsap.registerPlugin(ScrollTrigger);
+ const mm=gsap.matchMedia();
+ mm.add('(min-width:768px)',()=>{
+  const st=ScrollTrigger.create({trigger:'#story',start:'top top',end:()=>'+='+innerHeight*3.4,pin:true,scrub:true,anticipatePin:1,
+   onUpdate:s=>{setS(Math.min(lis.length-1,Math.floor(s.progress*lis.length)));sbar.style.transform=`scaleY(${s.progress})`;}});
+  lis.forEach((l,i)=>l.onclick=()=>scrollTo({top:st.start+(st.end-st.start)*(i+.5)/lis.length,behavior:'smooth'}));
+ });
+ /* pixel stairs wipe out of the dark zone */
+ const cols=$$('#stairs i');
+ ScrollTrigger.create({trigger:'#stairs',start:'top bottom',end:'bottom 35%',scrub:true,onUpdate:s=>cols.forEach((c,i)=>{const v=Math.max(0,Math.min(1,s.progress*1.9-i*.055));c.style.transform=`scaleY(${Math.round(v*6)/6})`;})});
+ /* ads grid: clip + scale in, gentle column parallax */
+ gsap.utils.toArray('#ads-grid .ad').forEach((a,i)=>{
+  gsap.fromTo(a,{clipPath:'inset(20% 10% 20% 10% round 16px)'},{clipPath:'inset(0% 0% 0% 0% round 16px)',ease:'none',scrollTrigger:{trigger:a,start:'top 98%',end:'top 55%',scrub:true}});
+  gsap.fromTo($('.pz',a),{scale:1.35,yPercent:i%2?6:-4},{scale:1,yPercent:0,ease:'none',scrollTrigger:{trigger:a,start:'top 98%',end:'top 35%',scrub:true}});
+ });
+ /* media cards drift */
+ gsap.utils.toArray('.tad,.st-media').forEach(m=>gsap.fromTo(m,{y:40},{y:-40,ease:'none',scrollTrigger:{trigger:m,start:'top bottom',end:'bottom top',scrub:true}}));
+}
+}
+addEventListener('load',()=>$$('img[data-late]').forEach(i=>{i.src=i.dataset.late;}));
+const loadJS=u=>new Promise((ok,no)=>{const t=document.createElement('script');t.src=u;t.onload=ok;t.onerror=no;document.head.appendChild(t);});
+if(RM)fallback();else{const go=()=>loadJS('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js').then(()=>loadJS('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js')).then(initMotion).catch(fallback);
+ document.readyState==='complete'?go():addEventListener('load',go);}
+
+/* custom cursor (fine pointers only) */
+if(!RM&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+ const c=$('#cur'),lab=$('span',c);let x=-200,y=-200,cx=x,cy=y;document.body.classList.add('has-cur');
+ addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;},{passive:true});
+ (function t(){cx+=(x-cx)*.22;cy+=(y-cy)*.22;c.style.transform=`translate3d(${cx}px,${cy}px,0)`;requestAnimationFrame(t);})();
+ document.addEventListener('mouseover',e=>{const d=e.target.closest('[data-cursor]');c.classList.toggle('big',!!d);if(d)lab.textContent=d.dataset.cursor;c.classList.toggle('link',!d&&!!e.target.closest('a,button'));});
+ document.addEventListener('mouseleave',()=>{x=y=-200;});
+}
 
 /* FAQ accordion */
 $$('#faqlist .q').forEach(q=>$('button',q).addEventListener('click',()=>{const open=!q.classList.contains('open');q.classList.toggle('open',open);$('button',q).setAttribute('aria-expanded',open);}));
-})();
+});
 </script>
 </body></html>
