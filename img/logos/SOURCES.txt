@@ -1,0 +1,7 @@
+Logo sources (fetched Dec 27 2026 from each brand's own live site header; shown greyscale via CSS)
+claude.svg          - claude.com header wordmark (inline SVG)
+elevenlabs.svg      - elevenlabs.io header wordmark (inline SVG)
+bytedance-seed.png  - seed.bytedance.com/en/seedance header logo "ByteDance Seed" (Seedance has no separate wordmark)
+higgsfield-glyph.svg- higgsfield.ai header glyph (site has no public wordmark/press kit; name set in Inter next to it)
+meta.svg            - meta.com header wordmark (static.xx.fbcdn.net/rsrc.php/y3/r/y6QsbGgc866.svg)
+Before going public: swap for press-kit files where available (Anthropic, ElevenLabs, Meta brand resources).
